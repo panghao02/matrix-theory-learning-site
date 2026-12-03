@@ -958,6 +958,49 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
 .mn-rule-btn:hover{background:rgba(217,178,106,.24);color:#FFF2D2}
 .mn-back-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(217,178,106,.14);border:1px solid rgba(217,178,106,.45);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;color:#F5E5C2}
 
+
+/* ============ 全站美化 & 精简重构（v4） ============ */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0A0E16}
+::-webkit-scrollbar-thumb{background:#26324A;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#3A4B6E}
+
+.topbar{background:rgba(10,14,22,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(217,178,106,.14)}
+.topbar-inner{padding:12px 20px}
+.nav{gap:6px}
+.nav a{padding:8px 15px;border-radius:999px;font-size:14px;transition:all .18s ease;border:1px solid transparent}
+.nav a:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);color:#F5F1E8}
+.nav a.on{background:linear-gradient(150deg,rgba(235,211,160,.22),rgba(201,159,85,.14));color:#F5E2B8;border-color:rgba(217,178,106,.45);box-shadow:0 2px 12px rgba(217,178,106,.12)}
+
+.hm-hero{padding:48px 0 26px}
+.hm-badge-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hm-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;padding:4px 12px;border-radius:999px;background:rgba(217,178,106,.13);color:#F3DFB4;border:1px solid rgba(217,178,106,.35)}
+.hm-pill.soft{background:rgba(127,198,166,.12);color:#A8DFC6;border-color:rgba(127,198,166,.32)}
+.hm-hero h1{font-size:48px;background:linear-gradient(120deg,#FAF6EC 0%,#E8D4A6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hm-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.hm-card:hover{transform:translateY(-4px);box-shadow:0 18px 46px rgba(0,0,0,.44)}
+.hm-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:820px){.hm-quick{grid-template-columns:1fr}}
+.hm-qcard{display:flex;align-items:center;gap:14px;background:rgba(20,28,42,.86);border:1px solid var(--line);border-radius:15px;padding:16px 18px;text-decoration:none;transition:all .18s ease}
+.hm-qcard:hover{border-color:rgba(217,178,106,.48);transform:translateY(-2px);background:#182235;text-decoration:none}
+.hm-qic{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:rgba(217,178,106,.14);border:1px solid rgba(217,178,106,.32);color:#F1DCB0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;font-weight:700}
+.hm-qcard h4{font-family:var(--serif);font-size:16px;color:#F3EFE6;margin:0 0 3px}
+.hm-qcard p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+
+.mn-pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(150deg,#182338,#121A2A);border:1px solid rgba(217,178,106,.35);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.mn-pdf-bar h4{font-family:var(--serif);font-size:18px;color:#F5EFE2;margin:0 0 4px}
+.mn-pdf-bar p{font-size:13px;color:var(--ink2);margin:0}
+.mn-pdf-acts{display:flex;gap:10px;flex-wrap:wrap}
+.mn-pdf-frame{width:100%;height:780px;border:1px solid var(--line2);border-radius:14px;background:#1A2233;display:block;margin-top:14px}
+@media(max-width:760px){.mn-pdf-frame{height:520px}}
+.mn-sched{width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:13.5px;border-radius:12px;overflow:hidden}
+.mn-sched th,.mn-sched td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle}
+.mn-sched th{background:rgba(217,178,106,.11);color:var(--blue2);font-weight:600}
+.mn-sched tr.done td{opacity:.58}
+.mn-sched tr.done td:nth-child(3){text-decoration:line-through}
+.mn-sched input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--blue)}
+.mn-sched a{color:var(--blue2);font-weight:600;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -972,16 +1015,10 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
     </a>
     <nav class="nav" id="topnav">
       <a href="#/home" data-nav="home">首页</a>
-      <a href="#/plan" data-nav="plan">14天计划</a>
-      <a href="#/manual" data-nav="manual">解析手册</a>
-      <a href="#/cet4" data-nav="cet4">英语学习</a>
-      <a href="#/map" data-nav="map">知识框架</a>
-      <a href="#/concept" data-nav="concept">基础概念</a>
-      <a href="#/glossary" data-nav="glossary">名词释义库</a>
+      <a href="#/manual" data-nav="manual">真题解析</a>
       <a href="#/examples" data-nav="examples">例题演示</a>
-      <a href="#/tools" data-nav="tools">互动工具</a>
-      <a href="#/practice" data-nav="practice">练习</a>
-      <a href="#/review" data-nav="review">错题复习</a>
+      <a href="#/tools" data-nav="tools">矩阵工具</a>
+      <a href="#/cet4" data-nav="cet4">英语学习</a>
     </nav>
   </div>
 </header>
@@ -990,41 +1027,60 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
 <section class="view on" id="view-home">
   <div class="container">
     <div class="hm-hero">
-      <div class="hm-kick">MATRIX THEORY · ENGLISH</div>
-      <h1>一天推一格，<br>两边都不落下</h1>
-      <p>左边把矩阵论从零看懂：14 天、每天一页概念到例题；右边把英语词一个个点亮：1000 词，每词一幅插画、三段真人录音。</p>
+      <div class="hm-badge-row">
+        <span class="hm-pill">MATRIX THEORY · ENGLISH</span>
+        <span class="hm-pill soft" id="hm-countdown">距离 12 月 18 日考试倒计时计算中…</span>
+      </div>
+      <h1>一天推一格，<br>两科稳步通关</h1>
+      <p>左边专攻矩阵论 42 页全套真题：符号词典、10 大底层规则、20 类做题模板、135 题答案与 iPad 点阵手写本；右边持续推进英语 1000 高频词、作文与真人听写。</p>
     </div>
     <div class="hm-entries">
-      <a class="hm-card" href="#/plan">
-        <div class="hnum">01 · MATRIX</div>
-        <h2>矩阵论学习</h2>
-        <p>14 天复习计划。每天：概念 → 例题 → 6 道动手题 → 选讲原页，每题带解析，矩阵按真实排版显示，另有 40 题判断填空与错题本。</p>
-        <div class="hstat"><span>已学概念<b id="hm-con">0 / 0</b></span><span>待复习错题<b id="hm-wrong">0</b></span></div>
-        <div class="hgo">进入 14 天计划 → <span style="margin-left:14px;color:var(--blue2)">（顶栏新增「解析手册」42页全套对照）</span></div>
+      <a class="hm-card" href="#/manual">
+        <div class="hnum">01 · MATRIX THEORY</div>
+        <h2>矩阵论真题解析</h2>
+        <p>42 页汇总真题 100% 覆盖（44 判断 + 32 填空 + 43 解答 + 16 证明），每题直达对应做题规则，支持遮挡自测、错题打卡与 iPad 手写本 PDF 下载。</p>
+        <div class="hstat"><span>已做对真题<b id="hm-mn-ok">0 / 135</b></span><span>待重算错题<b id="hm-mn-err">0</b></span></div>
+        <div class="hgo">进入真题解析手册 →</div>
         <div class="hwm">λ</div>
       </a>
       <a class="hm-card en" href="#/cet4">
         <div class="hnum">02 · ENGLISH</div>
         <h2>英语学习</h2>
-        <p>1000 个英语高频词，按话题编排。背词、词汇图鉴、9 篇作文（含 12 月方向预测）、1000+ 句真人录音听写，进度只存在本机。</p>
+        <p>1000 个英语高频词，按话题编排。背词、词汇图鉴、9 篇作文、1000+ 句真人录音听写，所有学习进度保存在本机浏览器。</p>
         <div class="hstat"><span>已接触词汇<b id="hm-words">0 / 0</b></span><span>今日待复习<b id="hm-due">0</b></span></div>
         <div class="hgo">进入英语学习 →</div>
         <div class="hwm">Aa</div>
       </a>
     </div>
-    <p class="hm-note">矩阵论素材为《矩阵论复习选讲 2025 版》原页；词条、插画与录音来自开源项目 Word Atlas（CC BY 4.0），已下载到本地离线可用。</p>
+    <div class="hm-quick">
+      <a class="hm-qcard" href="#/manual" onclick="MN_TAB='pdf'">
+        <div class="hm-qic">PDF</div>
+        <div>
+          <h4>iPad 42页手写本 PDF</h4>
+          <p>40 页点阵演算区 · 在线预览与一键下载 + 12.4–12.17 打卡表</p>
+        </div>
+      </a>
+      <a class="hm-qcard" href="#/examples">
+        <div class="hm-qic">例</div>
+        <div>
+          <h4>经典例题分步演示</h4>
+          <p>每一步讲清「做了什么 + 为什么这样做」，零基础补课专用</p>
+        </div>
+      </a>
+      <a class="hm-qcard" href="#/tools">
+        <div class="hm-qic">算</div>
+        <div>
+          <h4>矩阵互动计算工具台</h4>
+          <p>行列式分步展开 · 高斯消元化行最简形 · 特征多项式验算</p>
+        </div>
+      </a>
+    </div>
+    <p class="hm-note">矩阵论题库 100% 对照《矩阵论复习资料汇总》（42 页）校验勘误；英语词条、插画与录音来自开源项目 Word Atlas（CC BY 4.0），离线可用。</p>
   </div>
 </section>
-<section class="view" id="view-plan"></section>
 <section class="view" id="view-manual"></section>
-<section class="view" id="view-day"></section>
-<section class="view" id="view-map"></section>
-<section class="view" id="view-concept"></section>
 <section class="view" id="view-examples"></section>
 <section class="view" id="view-tools"></section>
-<section class="view" id="view-practice"></section>
-<section class="view" id="view-review"></section>
-<section class="view" id="view-glossary"></section>
 <section class="view" id="view-cet4"></section>
 
 </div>
@@ -2083,11 +2139,20 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 // ============ 视图：首页 ============
 function renderHome(){
-  const nCon=Object.keys(CONCEPTS).length;
-  const learned=Object.keys(CONCEPTS).filter(id=>cLearned(id)).length;
   const el=function(id,v){const n=document.getElementById(id);if(n)n.textContent=v;};
-  el('hm-con',learned+' / '+nCon);
-  el('hm-wrong',S.wrong.length);
+  try{
+    const exam=new Date('2026-12-18T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+    const diff=Math.ceil((exam-now)/86400000);
+    el('hm-countdown', diff>0 ? ('距离 12 月 18 日考试还剩 '+diff+' 天') : (diff===0 ? '今天考试，稳住心态加油！' : '12 月 18 日矩阵论复习站'));
+  }catch(e){}
+  try{
+    const st=(S&&S.manual)||{};
+    let ok=0,err=0;
+    Object.keys(st).forEach(k=>{if(st[k]==='ok')ok++;if(st[k]==='err')err++;});
+    const tot=(typeof MANUAL_ITEMS!=='undefined')?MANUAL_ITEMS.length:135;
+    el('hm-mn-ok', ok+' / '+tot);
+    el('hm-mn-err', err);
+  }catch(e){}
   let seen=0,due=0,total=0;
   try{
     seen=c4SeenCount();due=c4DueList().length;total=CET_WORDS.length;
@@ -2968,7 +3033,7 @@ const VIEWS={home:renderHome,plan:renderPlan,day:renderDay,map:renderMap,concept
 function route(){
   const h=location.hash||'#/home';
   let path=h.replace('#/','').split('?')[0]||'home';
-  if(path.indexOf('day/')===0){daySel=Math.min(DAYS.length,Math.max(1,parseInt(path.slice(4),10)||1));path='day';}
+  if(['plan','day','map','concept','glossary','practice','review'].indexOf(path)>=0||path.indexOf('day/')===0){path='manual';}
   if(path.indexOf('cet4')===0){window.cetSub=path.indexOf('cet4/')===0?path.slice(5):'';path='cet4';}
   window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
@@ -3720,6 +3785,28 @@ const MANUAL_STEPS = [{"k": "s00", "no": "题型 00", "ch": "c1", "tp": "tf", "t
 const MANUAL_ITEMS = [{"id": "1-1", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "次数等于 m（m≥1）的实系数多项式的集合，对于多项式的加法和数与多项式的乘法构成实数域 R 上线性空间。", "a": "次数「等于」m 不包含零多项式，且两个 m 次多项式相加可能抵消最高次导致降次，不封闭（改成「次数不超过 m」才对）。", "rk": "s00"}, {"id": "1-2", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "实对称矩阵的集合，对于矩阵的加法和实数与矩阵的乘法运算构成实数域上线性空间。", "a": "实对称阵加减、数乘后仍为实对称阵，且含零矩阵，满足封闭性，构成线性空间。", "rk": "s00"}, {"id": "1-3", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "设 V₁, V₂ 是实数域上线性空间 V 的两个子空间，则 dim V₁ + dim V₂ = dim(V₁ + V₂)。", "a": "漏了减去交集维数 dim(V₁ ∩ V₂)。", "rk": "s00"}, {"id": "1-4", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "设 V₁, V₂ 是 n 维线性空间 V 的两个子空间，则 dim(V₁ + V₂) + dim(V₁ ∩ V₂) = dim V₁ + dim V₂。", "a": "标准维数公式（容斥原理），直接背诵。", "rk": "s00"}, {"id": "1-5", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "设 V₁, V₂ 是线性空间 V 的两个子空间，则 V₁ ∩ V₂ 和 V₁ ∪ V₂ 都是 V 的子空间。", "a": "子空间的并集一般不封闭（如平面上的 x 轴与 y 轴之并，两者各取一向量相加不在并集内）。", "rk": "s00"}, {"id": "1-6", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "设 V₁, V₂ 是线性空间 V 的两个子空间，则 V₁ ∩ V₂ 和 V₁ + V₂ 都是 V 的子空间。", "a": "子空间的交与和永远是子空间。", "rk": "s00"}, {"id": "1-7", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "线性变换在不同基下的矩阵相似。", "a": "换基公式 B = C⁻¹AC，正是相似关系。", "rk": "s00"}, {"id": "1-8", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "线性变换在不同基下的矩阵合同。", "a": "是相似（C⁻¹AC），不是合同（CᵀAC）。", "rk": "s00"}, {"id": "1-9", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "欧氏空间中不同基的度量矩阵相似。", "a": "度量矩阵换基公式 G' = CᵀGC，是合同不是相似。", "rk": "s00"}, {"id": "1-10", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "欧氏空间中不同基的度量矩阵合同。", "a": "度量矩阵在不同基下一定合同（G' = CᵀGC）。", "rk": "s00"}, {"id": "1-11", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "欧氏空间的线性变换是正交变换的充分必要条件是，它对于标准正交基的矩阵是正交矩阵。", "a": "正交变换保持内积，在标准正交基下的矩阵必满足 AᵀA = I，即正交矩阵。", "rk": "s00"}, {"id": "1-12", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "设 A ∈ R^{m×n}，则矩阵 A 的核空间为 N(A) = {Ax | x ∈ Rⁿ}。", "a": "{Ax | x ∈ Rⁿ} 是值域（列空间）R(A)；核空间是 N(A) = {x | Ax = 0}。", "rk": "s00"}, {"id": "1-13", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "设 A ∈ C^{m×n}, B ∈ C^{n×p}，则 R(AB) ⊂ R(A)。", "a": "AB 的每一列都是 A 的列的线性组合，越乘空间越小，故 R(AB) ⊂ R(A)。", "rk": "s00"}, {"id": "1-14", "ch": "c1", "day": "12.4", "tp": "tf", "ok": false, "q": "设 A ∈ C^{m×n}, B ∈ C^{n×p}，则 R(A) ⊂ R(AB)。", "a": "包含方向反了，应为 R(AB) ⊂ R(A)。", "rk": "s00"}, {"id": "1-15", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "设 A ∈ C^{m×n}, B ∈ C^{n×p}，则 N(B) ⊂ N(AB)。", "a": "若 Bx = 0，则必有 ABx = A·0 = 0，故 N(B) ⊂ N(AB)。", "rk": "s00"}, {"id": "1-16", "ch": "c1", "day": "12.4", "tp": "tf", "ok": true, "q": "设 A ∈ R^{m×n}，则 R(A) ⊕ N(Aᵀ) = Rᵐ。", "a": "线性代数基本定理：列空间 R(A) 与左零空间 N(Aᵀ) 正交直和等于 Rᵐ。", "rk": "s00"}, {"id": "1-填空1", "ch": "c1", "day": "12.4", "tp": "fill", "q": "在 R³ 中，x = (ξ₁,ξ₂,ξ₃)ᵀ，线性变换 Tx = (2ξ₁−ξ₂, ξ₂+ξ₃, ξ₁)ᵀ 在标准基 e₁, e₂, e₃ 下的矩阵为？", "a": "<b>[[2,-1,0],[0,1,1],[1,0,0]]</b><br>思路：分别算 T(e₁)=(2,0,1)ᵀ、T(e₂)=(−1,1,0)ᵀ、T(e₃)=(0,1,0)ᵀ，按列拼成矩阵。", "rk": "s01"}, {"id": "1-填空2", "ch": "c1", "day": "12.4", "tp": "fill", "q": "R³ 中，由基 α₁=(1,1,1), α₂=(1,1,0), α₃=(1,0,0) 到标准基 e₁, e₂, e₃ 的过渡矩阵为？", "a": "<b>[[0,0,1],[0,1,-1],[1,-1,0]]</b><br>思路：旧基拼成 A = [[1,1,1],[1,1,0],[1,0,0]]，新基为 I，过渡矩阵 C = A⁻¹。", "rk": "s02"}, {"id": "1-填空3", "ch": "c1", "day": "12.4", "tp": "fill", "q": "已知 A = [[0,0,1],[2,1,1],[2j,j,0]] (j=√−1)，则 A 的 Hermite 标准形（行最简形）为？", "a": "<b>[[1,1/2,0],[0,0,1],[0,0,0]]</b><br>思路：第 3 行除以 j 得 [2,1,0]，与第 2 行相减消去第 3 列，再归一化首元即得。", "rk": "s03"}, {"id": "1-计算1", "ch": "c1", "day": "12.4", "tp": "calc", "q": "求 R³ 中由基 x₁=(−1,1,1)ᵀ, x₂=(1,0,−1)ᵀ, x₃=(0,1,1)ᵀ 到标准基 e₁,e₂,e₃ 的过渡矩阵（8分）。", "a": "旧基拼成 A = [[-1,1,0],[1,0,1],[1,-1,1]]，新基为 I，故<br><b>C = A⁻¹ = [[-1,1,-1],[0,1,-1],[1,0,1]]</b>", "rk": "s02"}, {"id": "1-计算2", "ch": "c1", "day": "12.4", "tp": "calc", "q": "求 R³ 中由基 α₁=(1,1,1)ᵀ, α₂=(0,1,1)ᵀ, α₃=(0,0,1)ᵀ 到基 β₁=(1,0,1)ᵀ, β₂=(0,1,−1)ᵀ, β₃=(1,2,0)ᵀ 的过渡矩阵（8分）。", "a": "<b>C = A⁻¹B = [[1,0,1],[-1,1,1],[1,-2,-2]]</b>（提示：旧基 A=[[1,0,0],[1,1,0],[1,1,1]] 为下三角，A⁻¹=[[1,0,0],[-1,1,0],[0,-1,1]]，直接左乘 B=[[1,0,1],[0,1,2],[1,-1,0]] 得 C = [[1,0,1],[-1,1,1],[1,-2,-2]]）。", "fix": "核验修正：手工重算 A⁻¹B 精准矩阵", "rk": "s02"}, {"id": "1-计算3", "ch": "c1", "day": "12.4", "tp": "calc", "q": "在 R⁴ 中求由基 x₁=(1,1,1,1)ᵀ, x₂=(1,1,−1,−1)ᵀ, x₃=(1,−1,1,−1)ᵀ, x₄=(1,−1,−1,1)ᵀ 到基 y₁=(1,1,0,1)ᵀ, y₂=(2,1,3,1)ᵀ, y₃=(1,1,0,0)ᵀ, y₄=(0,1,−1,−1)ᵀ 的过渡矩阵，并求 x=(1,0,0,−1)ᵀ 在 y 基下的坐标。", "a": "注意 X 正交且 XᵀX = 4I，故 X⁻¹ = (1/4)Xᵀ！<br><b>C = (1/4)·[[3,7,2,-1],[1,-1,2,3],[-1,3,0,-1],[1,-1,0,-1]]</b><br>求坐标：解 Y·η = x，得坐标 <b>η = (−2, −1/2, 4, −3/2)ᵀ</b>。", "rk": "s02"}, {"id": "1-计算4", "ch": "c1", "day": "12.4", "tp": "calc", "q": "求正交矩阵 P，使 PᵀAP 成对角形，其中 A = [[2,2,-2],[2,5,-4],[-2,-4,5]]。", "a": "特征值：<b>λ = 10, 1, 1</b>。<br>λ=10 单位特征向量 p₁ = (1, 2, −2)ᵀ / 3；<br>λ=1 两个正交单位特征向量：p₂ = (2, −1, 0)ᵀ / √5，p₃ = (2, 4, 5)ᵀ / (3√5)。<br>拼成 <b>P = [p₁, p₂, p₃]</b>，则 PᵀAP = diag(10, 1, 1)。", "rk": "s04"}, {"id": "1-证明1", "ch": "c1", "day": "12.12", "tp": "proof", "q": "设 V₁, V₂ 是数域 K 上线性空间 V 的子空间，证明：V₁ ∩ V₂ 和 V₁ + V₂ 也是 V 的子空间（10分）。", "a": "<b>证明思路（非空 + 加法封闭 + 数乘封闭）：</b><br>1. <b>非空</b>：0 ∈ V₁ 且 0 ∈ V₂ ⇒ 0 ∈ V₁∩V₂，且 0 = 0+0 ∈ V₁+V₂。<br>2. <b>证 V₁∩V₂</b>：任取 x,y ∈ V₁∩V₂，k ∈ K，则 x,y 同时属于 V₁ 和 V₂，由子空间封闭性知 x+y, kx 同时属于 V₁ 和 V₂ ⇒ 属于 V₁∩V₂。<br>3. <b>证 V₁+V₂</b>：任取 u₁+v₁, u₂+v₂ ∈ V₁+V₂，其和 (u₁+u₂)+(v₁+v₂) 与数乘 ku₁+kv₁ 均满足前项 ∈ V₁、后项 ∈ V₂ ⇒ 属于 V₁+V₂。□", "rk": "s17"}, {"id": "1-证明2", "ch": "c1", "day": "12.12", "tp": "proof", "q": "设 x₁,x₂,x₃ 是三维欧氏空间标准正交基，证明 y₁=(1/3)(2x₁+2x₂−x₃), y₂=(1/3)(2x₁−x₂+2x₃), y₃=(1/3)(x₁−2x₂−2x₃) 也是标准正交基（8分）。", "a": "<b>证明思路（过渡矩阵法最省事）：</b><br>写出 (y₁,y₂,y₃) = (x₁,x₂,x₃)·C，其中 C = (1/3)[[2,2,1],[2,-1,-2],[-1,2,-2]]。<br>直接验证 CᵀC = (1/9)·[[9,0,0],[0,9,0],[0,0,9]] = I，即 C 为正交矩阵。<br>因此 (yᵢ, yⱼ) = cᵢᵀcⱼ = δᵢⱼ，两两正交且长度为 1，故为标准正交基。□", "rk": "s17"}, {"id": "1-证明3", "ch": "c1", "day": "12.12", "tp": "proof", "q": "证明：在欧氏空间中，若向量 x 与 y 正交，则 |x+y|² = |x|² + |y|²。", "a": "<b>证明思路（展开内积）：</b><br>|x+y|² = (x+y, x+y) = (x,x) + (x,y) + (y,x) + (y,y)。<br>因为 x ⊥ y，故 (x,y) = (y,x) = 0，于是 |x+y|² = |x|² + |y|²。□", "rk": "s17"}, {"id": "1-证明4", "ch": "c1", "day": "12.12", "tp": "proof", "q": "设 B 是 n 阶实对称正定矩阵，列向量组 x₁,…,xₙ ∈ Rⁿ 为按 B 标准正交化向量系，证明 x₁,…,xₙ 线性无关（6分）。", "a": "<b>证明思路（定义法 + 左乘 xᵢᵀB）：</b><br>按 B 标准正交意为 xᵢᵀBxⱼ = δᵢⱼ。<br>设 k₁x₁ + k₂x₂ + … + kₙxₙ = 0，两边左乘 xᵢᵀB：<br>∑ⱼ kⱼ (xᵢᵀBxⱼ) = kᵢ·1 = 0（对任意 i = 1,…,n）。<br>故 k₁ = … = kₙ = 0，向量组线性无关。□", "rk": "s17"}, {"id": "1-证明5", "ch": "c1", "day": "12.12", "tp": "proof", "q": "设 α₁,…,αₙ 是一组两两正交的非零向量，证明向量组线性无关（6分）。", "a": "<b>证明思路（定义法 + 与 αᵢ 做内积）：</b><br>设 k₁α₁ + … + kₙαₙ = 0，两边与 αᵢ 做内积：<br>kᵢ(αᵢ, αᵢ) = 0。因 αᵢ ≠ 0，故 (αᵢ, αᵢ) > 0 ⇒ kᵢ = 0（i=1,…,n），线性无关。□", "rk": "s17"}, {"id": "2-1", "ch": "c2", "day": "12.5", "tp": "tf", "ok": false, "q": "具有相同特征值的矩阵一定相似。", "a": "特征值相同但 Jordan 块阶数可能不同（经典反例：单位阵 I 与二阶 Jordan 块 [[1,1],[0,1]]）。", "rk": "s05"}, {"id": "2-2", "ch": "c2", "day": "12.5", "tp": "tf", "ok": true, "q": "设 A ∈ R^{n×n}，如果 A 的 n 个盖尔圆互不相交，则可以相似对角化。", "a": "n 个盖尔圆互不相交 ⇒ 每个圆内恰有 1 个特征值 ⇒ 有 n 个互异特征值 ⇒ 必可相似对角化。", "rk": "s06"}, {"id": "2-3", "ch": "c2", "day": "12.5", "tp": "tf", "ok": true, "q": "设 A ∈ C^{n×n}，f(λ) = det(λI − A) 是矩阵 A 的特征多项式，则 f(A) = O。", "a": "Cayley–Hamilton 定理，直接判对。", "rk": "s05"}, {"id": "2-4", "ch": "c2", "day": "12.5", "tp": "tf", "ok": true, "q": "按行严格对角占优的矩阵一定是可逆矩阵。", "a": "严格对角占优 ⇒ 0 不在任何盖尔圆内 ⇒ 0 不是特征值 ⇒ |A| ≠ 0 ⇒ 可逆。", "rk": "s06"}, {"id": "2-填空1", "ch": "c2", "day": "12.5", "tp": "fill", "q": "设 A = [[-1,1,0],[-4,3,0],[1,0,2]]，则 A 的若尔当标准形为？", "a": "<b>[[2,0,0],[0,1,1],[0,0,1]]</b>（块顺序可换：diag(2, J₂(1))）。", "rk": "s05"}, {"id": "2-填空2", "ch": "c2", "day": "12.5", "tp": "fill", "q": "设 A = [[1,0,0],[1,1,0],[2,3,2]]，则 A 的若尔当标准形为？", "a": "<b>[[1,1,0],[0,1,0],[0,0,2]]</b>（特征值 1,1,2；rank(I−A)=2，块数 1）。", "rk": "s05"}, {"id": "2-填空3", "ch": "c2", "day": "12.5", "tp": "fill", "q": "设矩阵 A 的初等因子为 λ−1, (λ−1)²，则 A 的若尔当标准形为？", "a": "<b>[[1,0,0],[0,1,1],[0,0,1]]</b>（一个 1 阶块 + 一个 2 阶块）。", "rk": "s05"}, {"id": "2-填空4", "ch": "c2", "day": "12.5", "tp": "fill", "q": "设 A = [[1,4,-1],[-1,-3,0],[0,0,1]]，则 A 的 Jordan 标准形为？", "a": "<b>[[-1,1,0],[0,-1,0],[0,0,1]]</b>（特征值 −1,−1,1；rank(−I−A)=2，λ=−1 为 2 阶块）。", "rk": "s05"}, {"id": "2-填空5", "ch": "c2", "day": "12.5", "tp": "fill", "q": "设 A = [[0,1,0],[-1,2,0],[-1,1,0]]，则 A 的 Jordan 标准形为？", "a": "<b>[[1,1,0],[0,1,0],[0,0,0]]</b>（特征值 1,1,0；rank(I−A)=2，λ=1 为 2 阶块）。", "rk": "s05"}, {"id": "2-计算1", "ch": "c2", "day": "12.5", "tp": "calc", "q": "求矩阵 A = [[1,2,0],[0,2,0],[-2,-1,-1]] 的 Jordan 标准形（8分）。", "a": "特征多项式 (λ−1)(λ−2)(λ+1) = 0，特征值 1, 2, −1 互异，故 <b>J = diag(1, 2, −1)</b>。", "rk": "s05"}, {"id": "2-计算2", "ch": "c2", "day": "12.5", "tp": "calc", "q": "已知上三角矩阵 A = [[1,1,1],[0,1,0],[0,0,1]]，求 A 的 Jordan 标准形（6分）。", "a": "特征值 1（3 重），rank(I − A) = 1，块数 t = 3 − 1 = 2（一个 2 阶块 + 一个 1 阶块）：<br><b>J = [[1,1,0],[0,1,0],[0,0,1]]</b>", "rk": "s05"}, {"id": "2-计算3", "ch": "c2", "day": "12.5", "tp": "calc", "q": "求矩阵 A = [[1,1,-1],[-3,-3,3],[-2,-2,2]] 的若尔当标准形。", "a": "rank(A) = 1 且 tr(A) = 0 ⇒ 特征值全为 0（3 重），块数 t = 3 − rank(A) = 2：<br><b>J = [[0,1,0],[0,0,0],[0,0,0]]</b>", "rk": "s05"}, {"id": "2-计算4", "ch": "c2", "day": "12.5", "tp": "calc", "q": "设 A = [[20,5,0.8],[4,10,1],[1,2,10j]] (j=√−1)，用盖尔圆定理分离特征值并画图指出包含区域（10分）。", "a": "三个盖尔圆：<br>• G₁: |z − 20| ≤ 5.8（实轴 [14.2, 25.8]）<br>• G₂: |z − 10| ≤ 5（实轴 [5, 15]）<br>• G₃: |z − 10j| ≤ 3（虚轴附近）<br>结论：G₁ 与 G₂ 相交（14.2 < 15），G₃ 孤立 ⇒ <b>G₃ 含 1 个特征值，G₁ ∪ G₂ 含 2 个特征值</b>。", "rk": "s06"}, {"id": "2-计算5", "ch": "c2", "day": "12.5", "tp": "calc", "q": "用 Gerschgorin 定理分离矩阵 A = [[20,5,1],[1,10,1],[1,2,10j]] (j=√−1) 的特征值并画图表示。", "a": "三个盖尔圆：<br>• G₁: |z − 20| ≤ 6（实轴 [14, 26]）<br>• G₂: |z − 10| ≤ 2（实轴 [8, 12]）<br>• G₃: |z − 10j| ≤ 3<br>结论：<b>三个盖尔圆两两互不相交，每个圆内各恰有 1 个特征值！</b>", "rk": "s06"}, {"id": "2-证明1", "ch": "c2", "day": "12.12", "tp": "proof", "q": "应用盖尔圆定理证明 A = [[9,1,2,1],[0,8,1,1],[1,0,4,0],[1,0,0,1]] 至少有两个实特征值（8分）。", "a": "<b>证明思路（孤立盖尔圆 + 实矩阵复特征值共轭成对）：</b><br>写 4 个盖尔圆：G₁: |z−9|≤4 ([5,13])；G₂: |z−8|≤2 ([6,10])；G₃: |z−4|≤1 ([3,5])；G₄: |z−1|≤1 ([0,2])。<br>注意 G₄ ([0,2]) 与其余三圆完全不相交，故 G₄ 内恰含 1 个特征值 λ₄。<br>因为 A 为实矩阵，非实特征值必共轭成对出现，而 G₄ 关于实轴对称且仅含 1 个特征值 ⇒ λ₄ 必为实数！<br>进一步可看 G₃ 与 G₁ 仅在 z=5 相切（或用列盖尔圆 / 相似放缩 D⁻¹AD），实际上 G₃ 内部也孤立（若 z=5 为特征值，代入 (5I−A) 可验 det ≠ 0），故 G₃ 内也恰含 1 个实特征值；且 A 为 4 阶实矩阵，若有 1 个实特征值则剩余 3 个必至少再含 1 个实特征值（奇数个）⇒ <b>至少有两个实特征值</b>！□", "rk": "s18"}, {"id": "2-证明2", "ch": "c2", "day": "12.12", "tp": "proof", "q": "证明矩阵 A（主对角为 2,4,…,2n，其余全为 1/n）能够相似于对角矩阵，且特征值都是实数（9分）。", "a": "<b>证明思路（实对称阵性质最简！）：</b><br>1. 观察 Aᵀ = A 且元素全为实数，故 A 是<b>实对称矩阵</b>（亦为 Hermite 矩阵）。<br>2. 由定理：实对称矩阵的特征值全为实数，且必可正交相似于对角矩阵（当然相似于对角矩阵）。<br>（也可辅以盖尔圆：第 i 行半径 (n−1)/n < 1，相邻圆心距 2 > 2×(n−1)/n，n 个盖尔圆互不相交 ⇒ n 个互异实特征值！）□", "rk": "s18"}, {"id": "2-证明3", "ch": "c2", "day": "12.12", "tp": "proof", "q": "证明盖尔圆定理：矩阵 A 的一切特征值都在它的 n 个盖尔圆的并集之内（8分）。", "a": "<b>证明思路（取最大分量 + 三角不等式）：</b><br>设 λ 是 A 的特征值，x = (x₁,…,xₙ)ᵀ ≠ 0 是对应特征向量，即 Ax = λx。<br>取模最大的分量 |xₖ| = maxᵢ |xᵢ| > 0。看 Ax = λx 的第 k 行：<br>λxₖ = ∑ⱼ a_{kj}xⱼ ⇒ (λ − a_{kk})xₖ = ∑_{j≠k} a_{kj}xⱼ。<br>两边取模并除以 |xₖ|：|λ − a_{kk}| ≤ ∑_{j≠k} |a_{kj}|·(|xⱼ|/|xₖ|) ≤ ∑_{j≠k} |a_{kj}| = Rₖ。<br>故 λ 落在第 k 个盖尔圆 Gₖ 内，从而在所有盖尔圆的并集内。□", "rk": "s18"}, {"id": "3-1", "ch": "c3", "day": "12.6", "tp": "tf", "ok": true, "q": "n 阶方阵 A 酉相似于对角矩阵的充要条件是 A 是正规矩阵。", "a": "酉相似对角化 ⇔ 正规矩阵（AᴴA = AAᴴ）。", "rk": "s04"}, {"id": "3-2", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "设 A ∈ C^{n×n}，则 A 相似于对角矩阵的充要条件是 A 为正规矩阵。", "a": "少了「酉」字！普通相似对角化不需要正规（只要几何重数 = 代数重数）。", "rk": "s04"}, {"id": "3-3", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "矩阵 A 有唯一的 LDU 分解的充要条件是 A 是可逆矩阵。", "a": "可逆不保证前 n−1 个顺序主子式非零（反例：[[0,1],[1,0]]）。", "rk": "s07"}, {"id": "3-4", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "矩阵 A ∈ C^{n×n} 有唯一的 LDU 分解的充要条件是 |A| ≠ 0。", "a": "同 3-3，|A| ≠ 0 即矩阵可逆，仍不能保证顺序主子式全非零。", "rk": "s07"}, {"id": "3-5", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "矩阵 A ∈ C^{n×n} 有唯一的 LDU 分解的充要条件是 A 的顺序主子式都不为零。", "a": "不需要第 n 个顺序主子式非零（说严了），只需前 n−1 个顺序主子式非零。", "rk": "s07"}, {"id": "3-6", "ch": "c3", "day": "12.6", "tp": "tf", "ok": true, "q": "矩阵 A ∈ C^{n×n} 有唯一的 LDU 分解的充要条件是 A 的前 n−1 个顺序主子式都不为零。", "a": "唯一 LDU 分解 ⇔ 前 n−1 个顺序主子式 Δ₁,…,Δ_{n−1} 全非零。", "rk": "s07"}, {"id": "3-7", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "任意矩阵都有唯一的奇异值分解。", "a": "奇异值（Σ）唯一，但 U、V 一般不唯一。", "rk": "s10"}, {"id": "3-8", "ch": "c3", "day": "12.6", "tp": "tf", "ok": true, "q": "初等旋转矩阵可以表示为若干初等反射矩阵的乘积。", "a": "几何直观：一次旋转 = 两次镜面反射。", "rk": "s08"}, {"id": "3-9", "ch": "c3", "day": "12.6", "tp": "tf", "ok": false, "q": "任一初等反射矩阵可以表示为两个初等旋转矩阵的乘积。", "a": "反射矩阵行列式为 −1，旋转矩阵行列式为 +1，两个 +1 乘不出 −1。", "rk": "s08"}, {"id": "3-10", "ch": "c3", "day": "12.6", "tp": "tf", "ok": true, "q": "设 T 是若干 m 阶 Givens 矩阵的乘积，那么 diag(Iₙ, T) 是若干 n+m 阶 Givens 矩阵的乘积。", "a": "分块补单位阵仍是若干 Givens 矩阵的乘积。", "rk": "s08"}, {"id": "3-填空1", "ch": "c3", "day": "12.6", "tp": "fill", "q": "R³ 中，x=(1,2,2)ᵀ，求初等反射矩阵 H 使 Hx 与 e₁ 同向，则 H = ?", "a": "<b>(1/3)·[[1,2,2],[2,1,-2],[2,-2,1]]</b>", "rk": "s08"}, {"id": "3-填空2", "ch": "c3", "day": "12.6", "tp": "fill", "q": "求 Householder 矩阵 H_u 使 H_u(0,1,0)ᵀ = (1,0,0)ᵀ，则 H_u = ?", "a": "<b>[[0,1,0],[1,0,0],[0,0,1]]</b>（即交换第 1、2 分量）。", "rk": "s08"}, {"id": "3-填空3", "ch": "c3", "day": "12.6", "tp": "fill", "q": "已知 x=(3,0,4)ᵀ，Householder 矩阵 H 使 Hx = |x|(1,0,0)ᵀ，则 H = ?", "a": "<b>(1/5)·[[3,0,4],[0,5,0],[4,0,-3]]</b>", "rk": "s08"}, {"id": "3-填空4", "ch": "c3", "day": "12.6", "tp": "fill", "q": "设 Givens 矩阵 T 满足 T(3,0,4)ᵀ = 5(1,0,0)ᵀ，则 T = ?", "a": "<b>[[3/5,0,4/5],[0,1,0],[-4/5,0,3/5]]</b>", "rk": "s08"}, {"id": "3-填空5", "ch": "c3", "day": "12.6", "tp": "fill", "q": "设 A = [[1,0],[0,1],[1,1]]，则 A 的全部奇异值为？", "a": "<b>√3, 1</b>（AᵀA = [[2,1],[1,2]] 特征值为 3, 1，开方得 √3, 1）。", "fix": "已勘误：原 PDF 漏了根号 √", "rk": "s10"}, {"id": "3-填空6", "ch": "c3", "day": "12.6", "tp": "fill", "q": "设 A = [[1,0,1],[0,1,1]]，则 A 的全部奇异值为？", "a": "<b>√3, 1</b>（AAᵀ = [[2,1],[1,2]] 特征值为 3, 1，开方得 √3, 1）。", "fix": "已勘误：原 PDF 漏了根号 √", "rk": "s10"}, {"id": "3-填空7", "ch": "c3", "day": "12.6", "tp": "fill", "q": "设 A = [[1,0,0],[2,0,0]]，则 A 的全部奇异值为？", "a": "<b>√5, 0</b>（AAᵀ = [[1,2],[2,4]] 特征值为 5, 0）。", "rk": "s10"}, {"id": "3-填空8", "ch": "c3", "day": "12.6", "tp": "fill", "q": "已知 A = [[1,0,1],[0,1,1],[0,0,0]]，则 A 的全部奇异值为？", "a": "<b>√3, 1, 0</b>（AAᵀ 特征值为 3, 1, 0，开方得 √3, 1, 0）。", "fix": "已勘误：原 PDF 漏了根号 √", "rk": "s10"}, {"id": "3-计算1", "ch": "c3", "day": "12.6", "tp": "calc", "q": "求矩阵 A = [[3,2,1],[2,2,0],[1,0,3]] 的 LDU 分解。", "a": "<b>L = [[1,0,0],[2/3,1,0],[1/3,-1,1]]</b>，<b>D = diag(3, 2/3, 2)</b>，因 A 对称故 <b>U = Lᵀ</b>。", "rk": "s07"}, {"id": "3-计算2", "ch": "c3", "day": "12.6", "tp": "calc", "q": "设 x=(3,0,4)ᵀ, e₁=(1,0,0)ᵀ，求初等旋转矩阵乘积 T 使 Tx = |x|e₁（6分）。", "a": "同 3-填空4：只需在 (1,3) 平面旋转一次，c=3/5, s=4/5：<br><b>T = [[3/5,0,4/5],[0,1,0],[-4/5,0,3/5]]</b>", "rk": "s08"}, {"id": "3-计算3", "ch": "c3", "day": "12.6", "tp": "calc", "q": "在 R³ 中设 x=(1,2,2)ᵀ，求初等反射矩阵 H 使 Hx 与 e₁ 同向（8分）。", "a": "同 3-填空1：‖x‖=3，u=(x−3e₁)/‖x−3e₁‖=(−1,1,1)ᵀ/√3，H=I−2uuᵀ：<br><b>H = (1/3)·[[1,2,2],[2,1,-2],[2,-2,1]]</b>", "rk": "s08"}, {"id": "3-计算4", "ch": "c3", "day": "12.6", "tp": "calc", "q": "设 A = [[0,1,1],[1,1,0],[1,0,1]]，求矩阵 A 的 QR 分解（10分）。", "a": "GS 正交单位化得 Q = [q₁, q₂, q₃]：<br>q₁ = (0,1,1)ᵀ/√2，q₂ = (2,1,−1)ᵀ/√6，q₃ = (1,−1,1)ᵀ/√3；<br><b>R = QᵀA = [[√2,1/√2,1/√2],[0,√6/2,1/√6],[0,0,2/√3]]</b>。", "rk": "s09"}, {"id": "3-计算5", "ch": "c3", "day": "12.6", "tp": "calc", "q": "设 A = [[1,2,2],[2,1,2],[1,2,1]]，求矩阵 A 的 QR 分解（10分）。", "a": "Q = [q₁, q₂, q₃]：<br>q₁ = (1,2,1)ᵀ/√6，q₂ = (1,−1,1)ᵀ/√3，q₃ = (1,0,−1)ᵀ/√2；<br><b>R = QᵀA = [[√6,√6,7/√6],[0,√3,1/√3],[0,0,1/√2]]</b>。", "rk": "s09"}, {"id": "3-计算6", "ch": "c3", "day": "12.6", "tp": "calc", "q": "用 Givens 变换求 A = [[3,5,5],[0,3,4],[4,0,5]] 的 QR 分解（10分）。", "a": "① 用 T₁₃（c=3/5, s=4/5）消去 (3,1) 元 4，得第 1 列 (5,0,0)ᵀ，第 2 列 (3,3,−4)ᵀ，第 3 列 (7,4,−1)ᵀ；<br>② 再用 T₂₃（c=3/5, s=−4/5）消去 (3,2) 元 −4，得上三角 R = [[5,3,7],[0,5,16/5],[0,0,13/5]]；<br>③ <b>Q = T₁₃ᵀ T₂₃ᵀ</b>。", "rk": "s09"}, {"id": "3-计算7", "ch": "c3", "day": "12.6", "tp": "calc", "q": "求矩阵 A = [[1,3,2],[2,-2,3],[2,2,2]] 的 QR 分解（12分）。", "a": "q₁ = (1,2,2)ᵀ/3，q₂ = (2,−2,1)ᵀ/3，q₃ = (2,1,−2)ᵀ/3；<br><b>Q = (1/3)·[[1,2,2],[2,-2,1],[2,1,-2]]</b>，<b>R = [[3,1,4],[0,4,0],[0,0,1]]</b>。", "rk": "s09"}, {"id": "3-计算8", "ch": "c3", "day": "12.7", "tp": "calc", "q": "求矩阵 A = [[1,1,3],[2,0,2],[2,1,1]] 的 QR 分解（8分）。", "a": "GS 正交化：q₁ = (1,2,2)ᵀ/3，q₂ = (0,−1,1)ᵀ/√2，q₃ = (4,−1,−1)ᵀ/(3√2)（方向可差负号）；<br><b>R = QᵀA</b>（r₁₁=3, r₁₂=1, r₁₃=3；r₂₂=1/√2, r₂₃=−1/√2；r₃₃=9/(3√2)=3/√2）。", "rk": "s09"}, {"id": "3-计算9", "ch": "c3", "day": "12.7", "tp": "calc", "q": "求矩阵 A = [[0,3,1],[0,4,-2],[2,1,2]] 的 QR 分解（8分）。", "a": "<b>Q = [[0,3/5,4/5],[0,4/5,-3/5],[1,0,0]]</b>，<b>R = [[2,1,2],[0,5,-1],[0,0,2]]</b>。", "rk": "s09"}, {"id": "3-计算10", "ch": "c3", "day": "12.7", "tp": "calc", "q": "求矩阵 A = [[0,4,1],[1,1,1],[0,3,2]] 的 QR 分解。", "a": "<b>Q = [[0,4/5,-3/5],[1,0,0],[0,3/5,4/5]]</b>，<b>R = [[1,1,1],[0,5,2],[0,0,1]]</b>。", "rk": "s09"}, {"id": "3-计算11", "ch": "c3", "day": "12.7", "tp": "calc", "q": "已知 A = [[1,0],[0,1],[1,1]], b = (1,1,1)ᵀ。(1)求 SVD；(2)求 A⁺；(3)判解并求极小范数(最小二乘)解（18分）。", "a": "(1) <b>Σ = [[√3,0],[0,1],[0,0]]</b>，<b>V = (1/√2)[[1,1],[1,-1]]</b>，<b>U = [(1,1,2)ᵀ/√6, (1,−1,0)ᵀ/√2, (1,1,−1)ᵀ/√3]</b>；<br>(2) <b>A⁺ = (1/3)·[[2,-1,1],[-1,2,1]]</b>；<br>(3) <b>x = A⁺b = (2/3, 2/3)ᵀ</b>，因 Ax = (2/3,2/3,4/3)ᵀ ≠ b，为<b>极小范数最小二乘解</b>。", "rk": "s10"}, {"id": "3-证明1", "ch": "c3", "day": "12.12", "tp": "proof", "q": "设 A ∈ C_r^{m×n} (r>0)，证明 AᴴA 是 Hermite 矩阵，且其特征值都是非负实数（6分）。", "a": "<b>证明思路：</b><br>1. (AᴴA)ᴴ = Aᴴ(Aᴴ)ᴴ = AᴴA ⇒ 是 Hermite 矩阵。<br>2. 设 (AᴴA)x = λx (x ≠ 0)，两边左乘 xᴴ：xᴴAᴴAx = λxᴴx ⇒ ‖Ax‖₂² = λ‖x‖₂²。<br>因 ‖Ax‖₂² ≥ 0 且 ‖x‖₂² > 0 ⇒ λ = ‖Ax‖₂² / ‖x‖₂² ≥ 0，即特征值全为非负实数。□", "rk": "s18"}, {"id": "3-证明2", "ch": "c3", "day": "12.12", "tp": "proof", "q": "设 A 是 n 阶正交矩阵，且 n 个特征值都是实数，证明 A 是对称矩阵（6分）。", "a": "<b>证明思路（Schur 引理 / 正交上三角化）：</b><br>因 A 为实矩阵且特征值全为实数，由实 Schur 定理存在正交矩阵 Q 使 QᵀAQ = T（上三角）。<br>又 A 正交 ⇒ T = QᵀAQ 正交 ⇒ TᵀT = I。<br>上三角正交阵必为对角阵（逐列比较模长即可看出非对角元全为 0），且对角元为 ±1 ⇒ Tᵀ = T。<br>于是 A = QTQᵀ ⇒ Aᵀ = QTᵀQᵀ = QTQᵀ = A，即 A 对称。□", "rk": "s18"}, {"id": "4-1", "ch": "c4", "day": "12.9", "tp": "tf", "ok": true, "q": "矩阵 A 有唯一的 {1}-逆的充要条件是 A 是可逆方阵。", "a": "{1}-逆唯一 ⇔ 可逆方阵（此时唯一解就是 A⁻¹）。", "rk": "s12"}, {"id": "4-2", "ch": "c4", "day": "12.9", "tp": "tf", "ok": true, "q": "设 A ∈ C^{m×n}，如果 Y, Z ∈ A{1}，那么 X = YAZ ∈ A{1,2}。", "a": "直接代入验证：AXA = A(YAZ)A = (AYA)(ZA) = AZA = A；XAX = YAZAYAZ = Y(AZA)YAZ = (YAY)AZ = YAZ = X。", "rk": "s12"}, {"id": "4-3", "ch": "c4", "day": "12.9", "tp": "tf", "ok": false, "q": "设矩阵 A ∈ C^{n×n}，则 A 为正交投影矩阵当且仅当 A 为幂等矩阵。", "a": "正交投影必须同时满足幂等（A² = A）和 Hermite（Aᴴ = A），缺一不可。", "rk": "s11"}, {"id": "4-4", "ch": "c4", "day": "12.9", "tp": "tf", "ok": false, "q": "设矩阵 A ∈ C^{m×n}, B ∈ C^{n×s}，则 (AB)⁺ = B⁺A⁺。", "a": "广义逆一般不满足穿脱律。", "rk": "s12"}, {"id": "4-填空1", "ch": "c4", "day": "12.9", "tp": "fill", "q": "在 R² 中，α=(0,1)ᵀ, β=(1,−1)ᵀ，L=L(α), M=L(β)，则投影矩阵 P_{L,M} = ?", "a": "<b>[[0,0],[1,1]]</b>（套公式 (X,O)(X,Y)⁻¹）。", "rk": "s11"}, {"id": "4-填空2", "ch": "c4", "day": "12.9", "tp": "fill", "q": "在 R² 中，x₁=(1,0)ᵀ, x₂=(−1,1)ᵀ，L=L(x₁), M=L(x₂)，则 P_{L,M} = ?", "a": "<b>[[1,1],[0,0]]</b>", "rk": "s11"}, {"id": "4-填空3", "ch": "c4", "day": "12.9", "tp": "fill", "q": "酉空间 C² 中，L=L(x), x=(0,1)ᵀ，则正交投影矩阵 P_L = ?", "a": "<b>[[0,0],[0,1]]</b>（套公式 x(xᴴx)⁻¹xᴴ）。", "rk": "s11"}, {"id": "4-计算1", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,2,2,1],[1,1,1,1],[2,1,1,2]], b = (1,1,1)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "r=2，<b>B = [[1,2],[1,1],[2,1]]</b>，<b>C = [[1,0,0,1],[0,1,1,0]]</b>；<br><b>x = A⁺b = (1/3)(1, 1, 1, 1)ᵀ</b>，因 Ax ≠ b，为<b>极小范数最小二乘解</b>。", "rk": "s12"}, {"id": "4-计算2", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,1,1,1],[1,2,3,4],[0,1,2,3]], b = (1,2,1)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[1,1],[1,2],[0,1]]</b>，<b>C = [[1,0,-1,-2],[0,1,2,3]]</b>；<br><b>x = (1/10)(7, 4, 1, −2)ᵀ</b>，Ax = b，为<b>极小范数解</b>。", "rk": "s12"}, {"id": "4-计算3", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,2,1,2],[0,1,0,1],[1,0,1,0],[2,1,2,1]], b = (3,1,1,3)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[1,2],[0,1],[1,0],[2,1]]</b>，<b>C = [[1,0,1,0],[0,1,0,1]]</b>；<br><b>x = (1/2)(1, 1, 1, 1)ᵀ</b>，Ax = b，为<b>极小范数解</b>。", "rk": "s12"}, {"id": "4-计算4", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[0,1,-1],[1,0,0],[2,1,-1],[1,0,0]], b = (1,−2,−3,−2)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[0,1],[1,0],[2,1],[1,0]]</b>，<b>C = [[1,0,0],[0,1,-1]]</b>；<br><b>x = (−2, 1/2, −1/2)ᵀ</b>，Ax = b，为<b>极小范数解</b>。", "rk": "s12"}, {"id": "4-计算5", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,1,0,1],[0,1,1,0],[1,2,1,1]], b = (3,1,4)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[1,1],[0,1],[1,2]]</b>，<b>C = [[1,0,-1,1],[0,1,1,0]]</b>；<br><b>x = (1, 1, 0, 1)ᵀ</b>，Ax = b，为<b>极小范数解</b>。", "fix": "已勘误：补全矩阵 C 第 2 行遗漏的 1", "rk": "s12"}, {"id": "4-计算6", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,0,1],[0,1,1],[1,1,2]], b = (1,1,1)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[1,0],[0,1],[1,1]]</b>，<b>C = [[1,0,1],[0,1,1]]</b>；<br><b>x = (1/9)(2, 2, 4)ᵀ</b>，Ax ≠ b，为<b>极小范数最小二乘解</b>。", "rk": "s12"}, {"id": "4-计算7", "ch": "c4", "day": "12.9", "tp": "calc", "q": "A = [[1,0,-1,1],[1,-2,-3,-1],[-1,4,5,3]], b = (3,3,−3)ᵀ。(1)满秩分解；(2)A⁺；(3)判解并求最优解（16分）。", "a": "<b>B = [[1,0],[1,-2],[-1,4]]</b>，<b>C = [[1,0,-1,1],[0,1,1,1]]</b>；<br><b>x = (1, 0, −1, 1)ᵀ</b>，Ax = b，为<b>极小范数解</b>。", "rk": "s12"}, {"id": "4-证明1", "ch": "c4", "day": "12.12", "tp": "proof", "q": "设 A ∈ C^{m×n}，证明 A 有唯一的 {1}-逆的充要条件是 A 为可逆矩阵（10分）。", "a": "<b>证明思路：</b><br><b>充分性</b>：A 可逆时，若 AXA = A，两边分别左乘和右乘 A⁻¹ 得 X = A⁻¹，故 {1}-逆唯一。<br><b>必要性</b>：设 rank(A) = r，存在可逆阵 P,Q 使 PAQ = [[I_r, O],[O, O]]。则任意 X = Q[[I_r, X₁₂],[X₂₁, X₂₂]]P 都是 {1}-逆（X₁₂, X₂₁, X₂₂ 任意）。要使 X 唯一，必须没有自由块，即 r = m = n ⇒ A 为可逆方阵。□", "rk": "s19"}, {"id": "4-证明2", "ch": "c4", "day": "12.12", "tp": "proof", "q": "设 A ∈ C^{n×n} 是幂等矩阵（A² = A），证明 N(A) = R(I − A)（8分）。", "a": "<b>证明思路（双向包含）：</b><br>1. <b>R(I−A) ⊂ N(A)</b>：任取 y = (I−A)x ∈ R(I−A)，则 Ay = A(I−A)x = (A − A²)x = 0 ⇒ y ∈ N(A)。<br>2. <b>N(A) ⊂ R(I−A)</b>：任取 x ∈ N(A)，则 Ax = 0 ⇒ x = x − Ax = (I−A)x ∈ R(I−A)。<br>综上 N(A) = R(I−A)。□", "rk": "s19"}, {"id": "5-1", "ch": "c5", "day": "12.10", "tp": "tf", "ok": false, "q": "det(e^A) = e^{det A}。", "a": "正确公式是 det(e^A) = e^{tr A}（指数上是迹，不是行列式）。", "rk": "s14"}, {"id": "5-2", "ch": "c5", "day": "12.10", "tp": "tf", "ok": true, "q": "det(e^A) = e^{tr A}。", "a": "e^A 的特征值是 e^{λᵢ}，乘积即 e^{∑λᵢ} = e^{tr A}。", "rk": "s14"}, {"id": "5-3", "ch": "c5", "day": "12.10", "tp": "tf", "ok": false, "q": "设 A ∈ C^{n×n}，对任何一种矩阵范数 ‖·‖ 都有 ρ(A) ≥ ‖A‖。", "a": "方向反了！谱半径永远 ≤ 任何矩阵范数（ρ(A) ≤ ‖A‖）。", "rk": "s13"}, {"id": "5-4", "ch": "c5", "day": "12.10", "tp": "tf", "ok": true, "q": "设 A ∈ C^{n×n}，对任何一种矩阵范数 ‖·‖ 都有 ‖A‖ ≥ ρ(A)。", "a": "谱半径是所有相容矩阵范数的下界。", "rk": "s13"}, {"id": "5-5", "ch": "c5", "day": "12.10", "tp": "tf", "ok": true, "q": "设 A ∈ C^{n×n}，对任一 ε>0 都存在一种矩阵范数使 ‖A‖ ≤ ρ(A) + ε。", "a": "经典定理：总存在一种矩阵范数无限逼近谱半径。", "rk": "s13"}, {"id": "5-6", "ch": "c5", "day": "12.10", "tp": "tf", "ok": false, "q": "一个矩阵范数不可能与两种不同的向量范数都相容。", "a": "可以同时与多种向量范数相容（如 F-范数或放缩后的范数）。", "rk": "s13"}, {"id": "5-7", "ch": "c5", "day": "12.10", "tp": "tf", "ok": false, "q": "任意一种矩阵范数与任意一种向量范数都相容。", "a": "不是与「任意一种」都相容，而是至少存在一种与之相容的向量范数。", "rk": "s13"}, {"id": "5-8", "ch": "c5", "day": "12.10", "tp": "tf", "ok": true, "q": "设 A ∈ C^{n×n}，则 (d/dt)sin(At) = A cos(At) = [cos(At)]A。", "a": "矩阵函数求导同高数，且 A 与 cos(At) 可交换。", "rk": "s14"}, {"id": "5-填空1", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设 A = [[-j,2,3],[1,0,j]] (j=√−1)，则 ‖A‖_{m₂}（即 ‖A‖_F）和 ‖A‖₂ 分别是？", "a": "<b>‖A‖_{m₂} = 4</b>，<b>‖A‖₂ = √14</b>（AAᴴ = [[14,0],[0,2]]）。", "rk": "s13"}, {"id": "5-填空2", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设 A = [[1-j,3],[2,1+j]] (j=√−1)，则 A 的谱半径 ρ(A) = ?", "a": "<b>1 + √5</b>（特征方程 |λI−A| = (λ−1)² + 1 − 6 = λ² − 2λ − 4 = 0 ⇒ λ = 1 ± √5 ⇒ ρ(A) = 1 + √5）。", "fix": "已勘误：清理原 PDF 前文误写的 √10", "rk": "s13"}, {"id": "5-填空3", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设 A = [[0,c,c],[c,0,c],[c,c,0]]，当 c 满足什么条件时 A 为收敛矩阵？", "a": "<b>−1/2 < c < 1/2</b>（即 |c| < 1/2，特征值为 2c, −c, −c）。", "rk": "s13"}, {"id": "5-填空4", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设 A = [[0.2,0.6],[0.4,0.5]]，则 ∑_{n=0}^∞ Aⁿ = ?", "a": "<b>(I−A)⁻¹ = (1/8)·[[25,30],[20,40]]</b>（即 [[25/8,15/4],[5/2,5]]）。", "rk": "s13"}, {"id": "5-填空5", "ch": "c5", "day": "12.10", "tp": "fill", "q": "n 维向量 x = (1,1,…,1)ᵀ 的 l₁, l₂, l_∞ 范数分别为？", "a": "<b>n, √n, 1</b>", "rk": "s13"}, {"id": "5-填空6", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设 A = [[0,j,2,3],[3,0,j,2],[2,3,0,j]] (j=√−1)，则 ‖A‖₁, ‖A‖_{m∞}, ‖A‖_F 分别为？", "a": "<b>‖A‖₁ = 6</b>，<b>‖A‖_∞ = 6</b>（若按教材 m∞ 定义 n·max|a_{ij}| 需留意题目符号），<b>‖A‖_F = √42</b>。", "rk": "s13"}, {"id": "5-填空7", "ch": "c5", "day": "12.10", "tp": "fill", "q": "设行向量 A = [−1, 2, 1]，则 ‖A‖₁, ‖A‖₂, ‖A‖_∞ 分别为？", "a": "<b>‖A‖₁ = 2</b>（最大列和），<b>‖A‖₂ = √6</b>，<b>‖A‖_∞ = 4</b>（最大行和）。", "rk": "s13"}, {"id": "5-填空8", "ch": "c5", "day": "12.10", "tp": "fill", "q": "齐次微分方程组 dx(t)/dt = Ax(t) 满足初始条件 x(t₀) = x₀ 的解为？", "a": "<b>x(t) = e^{A(t−t₀)} x₀</b>", "rk": "s15"}, {"id": "5-填空9", "ch": "c5", "day": "12.10", "tp": "fill", "q": "已知 sin At = [[sin2t+sint, 2sin2t+sint, 3sin2t+sint],[sin2t+2sint, 2sin2t+2sint, 3sin2t+2sint],[sin2t+3sint, 2sin2t+3sint, 3sin2t+3sint]]，则 A = ?", "a": "逐项对 t 求导令 t=0：<b>[[3,5,7],[4,6,8],[5,7,9]]</b>", "rk": "s14"}, {"id": "5-填空10", "ch": "c5", "day": "12.10", "tp": "fill", "q": "已知 n×n 矩阵 A 第 i 行全为 i（i=1,…,n），则 ‖A‖_{m₁}, ‖A‖₁, ‖A‖_{m∞} 分别为？", "a": "<b>‖A‖_{m₁} = n²(n+1)/2</b>，<b>‖A‖₁ = n(n+1)/2</b>，<b>‖A‖_{m∞} = n²</b>。", "rk": "s13"}, {"id": "5-计算1", "ch": "c5", "day": "12.10", "tp": "calc", "q": "A = [[0.1,0.3],[0.7,0.6]]，判断是否收敛并求 ∑Aᵏ（8分）。", "a": "‖A‖_∞ = 1.3 但 <b>‖A‖₁ = 0.9 < 1</b> ⇒ ρ(A) ≤ 0.9 < 1，收敛；<br><b>(I−A)⁻¹ = (1/15)·[[40,30],[70,90]] = [[8/3,2],[14/3,6]]</b>。", "rk": "s13"}, {"id": "5-计算2", "ch": "c5", "day": "12.10", "tp": "calc", "q": "A = [[1/6,-4/3],[-1/3,1/6]]，判断是否收敛并求 ∑Aᵏ（9分）。", "a": "特征值 5/6, −1/2 ⇒ <b>ρ(A) = 5/6 < 1</b>，收敛；<br><b>(I−A)⁻¹ = (4/15)·[[5,-8],[-2,5]]</b>。", "rk": "s13"}, {"id": "5-计算3", "ch": "c5", "day": "12.10", "tp": "calc", "q": "A = [[0.2,0.6],[0.4,0.5]]，判断是否收敛并求 ∑Aᵏ（8分）。", "a": "<b>‖A‖_∞ = 0.9 < 1</b> ⇒ 收敛；<br><b>(I−A)⁻¹ = (1/8)·[[25,30],[20,40]]</b>。", "rk": "s13"}, {"id": "5-计算4", "ch": "c5", "day": "12.10", "tp": "calc", "q": "设 A = [[0,c,c],[c,0,c],[c,c,0]] (c∈R)，讨论 c 取何值时 A 为收敛矩阵。", "a": "特征值为 2c, −c, −c ⇒ ρ(A) = 2|c| < 1 ⇔ <b>−1/2 < c < 1/2</b>。", "rk": "s13"}, {"id": "5-计算5", "ch": "c5", "day": "12.11", "tp": "calc", "q": "设 A = [[2,0,0],[1,1,1],[1,-1,3]]，求 e^{tA}（10分）。", "a": "特征值 2, 2, 2，最小多项式 (λ−2)² ⇒ e^{tA} = e^{2t}(I + t(A−2I))：<br><b>e^{tA} = e^{2t}·[[1,0,0],[t,1-t,t],[t,-t,1+t]]</b>。", "rk": "s14"}, {"id": "5-计算6", "ch": "c5", "day": "12.11", "tp": "calc", "q": "设 A = [[4,6,0],[-3,-5,0],[-3,-6,1]]，求 cos A（10分）。", "a": "特征值 1, 1, −2，可对角化，按谱分解 / 待定系数化简：<br><b>cos A = cos1·I + ((cos2 − cos1)/3)·[[-3,-6,0],[3,6,0],[3,6,0]]</b>。", "rk": "s14"}, {"id": "5-计算7", "ch": "c5", "day": "12.11", "tp": "calc", "q": "已知 A = [[2,1,0],[0,0,1],[0,1,0]]，求 sin A（10分）。", "a": "特征值 2, 1, −1 互异，用待定系数法 sin A = c₀I + c₁A + c₂A²：<br>解得 c₁ = sin1，c₂ = (sin2 − 2sin1)/3，c₀ = −c₂ ⇒ sin A = sin1·A + ((sin2 − 2sin1)/3)·(A² − I)。<br>代入 A² − I = [[3,2,1],[0,0,0],[0,0,0]] 得：<br><b>sin A = [[sin2, (2sin2−sin1)/3, (sin2−2sin1)/3],[0, 0, sin1],[0, sin1, 0]]</b>。", "rk": "s14"}, {"id": "5-计算8", "ch": "c5", "day": "12.11", "tp": "calc", "q": "已知 sin At = (1/4)[[sin5t+3sint, 2sin5t−2sint, sin5t−sint],[sin5t−sint, 2sin5t+2sint, sin5t−sint],[sin5t−sint, 2sin5t−2sint, sin5t+3sint]]，求矩阵 A（6分）。", "a": "逐项对 t 求导并令 t=0（sin5t→5, sint→1）：<br><b>A = [[2,2,1],[1,3,1],[1,2,2]]</b>。", "rk": "s14"}, {"id": "5-计算9", "ch": "c5", "day": "12.11", "tp": "calc", "q": "已知 sin At = [[sin2t+sint, 2sin2t+sint, 3sin2t+sint], …]，求矩阵 A（6分）。", "a": "同 5-填空9，逐项求导令 t=0：<b>A = [[3,5,7],[4,6,8],[5,7,9]]</b>。", "rk": "s14"}, {"id": "5-计算10", "ch": "c5", "day": "12.11", "tp": "calc", "q": "设 e^{At} = [[2e^{2t}−e^t, e^{2t}−e^t, e^t−e^{2t}],[e^{2t}−e^t, 2e^{2t}−e^t, e^t−e^{2t}],[3e^{2t}−3e^t, 3e^{2t}−3e^t, 3e^t−2e^{2t}]]，求矩阵 A（8分）。", "a": "逐项对 t 求导并令 t=0（e^{2t}→2, e^t→1）：<br><b>A = [[3,1,-1],[1,3,-1],[3,3,-1]]</b>。", "rk": "s14"}, {"id": "5-计算11", "ch": "c5", "day": "12.11", "tp": "calc", "q": "已知 e^{At} = e^{−t}[[1+4t,0,8t],[3t,1,6t],[-2t,0,1-4t]]，求矩阵 A（10分）。", "a": "按乘积求导并令 t=0（−M(0)+M'(0)）：<br><b>A = [[3,0,8],[3,-1,6],[-2,0,-5]]</b>。", "rk": "s14"}, {"id": "5-计算12", "ch": "c5", "day": "12.11", "tp": "calc", "q": "A = [[1,1,0],[0,1,0],[0,0,2]], b(t)=(1,0,e^{2t})ᵀ, x(0)=(−1,1,0)ᵀ，求 x'=Ax+b 的解（10分）。", "a": "<b>e^{At} = [[e^t, te^t, 0],[0, e^t, 0],[0, 0, e^{2t}]]</b>；<br>套常数变易法得 <b>x(t) = (te^t − 1, e^t, te^{2t})ᵀ</b>。", "rk": "s15"}, {"id": "5-计算13", "ch": "c5", "day": "12.11", "tp": "calc", "q": "A = [[1,0,0],[0,1,0],[1,-2,2]], b(t)=(1,0,e^t)ᵀ, x(0)=(−1,0,−1/2)ᵀ。(1)求 e^{At}；(2)求解（12分）。", "a": "(1) <b>e^{At} = [[e^t,0,0],[0,e^t,0],[e^{2t}-e^t, 2e^t-2e^{2t}, e^{2t}]]</b>；<br>(2) <b>x(t) = (−1, 0, (1/2)e^{2t} − e^t)ᵀ</b>。", "rk": "s15"}, {"id": "5-计算14", "ch": "c5", "day": "12.11", "tp": "calc", "q": "A = [[1,1,1],[0,2,0],[-1,1,3]], b(t)=(e^{2t},2e^{2t},−e^{2t})ᵀ, x(0)=(0,1,−1)ᵀ。(1)求 e^{At}；(2)求解（12分）。", "a": "(1) 特征值 2,2,2，且 (A−2I)² = O ⇒ <b>e^{At} = e^{2t}(I + t(A−2I)) = e^{2t}·[[1-t,t,t],[0,1,0],[-t,t,1+t]]</b>；<br>(2) 代入特解公式积分：e^{−sA}b(s) = (1, 2, −1)ᵀ（因 (A−2I)b=0！）⇒ 积分得 (t, 2t, −t)ᵀ ⇒ <b>x(t) = e^{2t}·(t + 2t², 1 + 2t, −1 − t + 2t²)ᵀ</b>（考前可再逐项验算）。", "rk": "s15"}, {"id": "5-计算15", "ch": "c5", "day": "12.11", "tp": "calc", "q": "A = [[-1,2,1],[1,0,1],[1,2,-1]], b(t)=(e^{−2t},0,−e^{−2t})ᵀ, x(0)=(0,−1,2)ᵀ。(1)求 e^{At}；(2)求解（12分）。", "a": "(1) 特征值 2, −2, −2，可对角化（最小多项式 (λ−2)(λ+2)），用待定系数得 <b>e^{At} = (e^{2t}+e^{−2t})/2·I + (e^{2t}−e^{−2t})/4·A</b>；<br>(2) 注意 Ab(t) = −2b(t)，故 e^{A(t−s)}b(s) = e^{−2(t−s)}b(s) = e^{−2t}(1,0,−1)ᵀ ⇒ 积分直接得 t·e^{−2t}(1,0,−1)ᵀ，加齐次项 e^{At}x(0) 即得最终解！", "rk": "s15"}, {"id": "5-计算16", "ch": "c5", "day": "12.11", "tp": "calc", "q": "4×4 矩阵 A = [[1,0,0,-1],[0,1,-1,0],[0,-1,1,0],[-1,0,0,1]], x(0)=(1,0,0,−1)ᵀ。(1)求 e^{At}；(2)解 x'=Ax。", "a": "(1) 观察 <b>A² = 2A</b>！直接泰勒展开得 <b>e^{At} = I + ((e^{2t} − 1)/2)·A</b>；<br>(2) <b>x(t) = e^{At}x(0) = e^{2t}·(1, 0, 0, −1)ᵀ</b>。", "rk": "s15"}, {"id": "5-证明1", "ch": "c5", "day": "12.12", "tp": "proof", "q": "证明 ‖x‖₁ = ∑|ξⱼ| 是 Cⁿ 上的一种向量范数（7分）。", "a": "<b>证明思路（逐条验证三条公理）：</b><br>1. <b>正定性</b>：|ξⱼ| ≥ 0 ⇒ ‖x‖₁ ≥ 0；‖x‖₁ = 0 ⇔ 所有 ξⱼ = 0 ⇔ x = 0。<br>2. <b>齐次性</b>：‖kx‖₁ = ∑|kξⱼ| = |k|∑|ξⱼ| = |k|·‖x‖₁。<br>3. <b>三角不等式</b>：‖x+y‖₁ = ∑|ξⱼ+ηⱼ| ≤ ∑(|ξⱼ|+|ηⱼ|) = ‖x‖₁ + ‖y‖₁。□", "rk": "s19"}, {"id": "5-证明2", "ch": "c5", "day": "12.12", "tp": "proof", "q": "证明 ‖x‖_∞ = max_{1≤i≤n} |ξᵢ| 是 Cⁿ 中的向量范数（9分）。", "a": "<b>证明思路（三条公理）：</b><br>1. <b>正定性</b>：max|ξᵢ| ≥ 0，为 0 当且仅当每个 |ξᵢ|=0 即 x=0。<br>2. <b>齐次性</b>：max|kξᵢ| = |k|·max|ξᵢ| = |k|‖x‖_∞。<br>3. <b>三角不等式</b>：对任意 i，|ξᵢ+ηᵢ| ≤ |ξᵢ|+|ηᵢ| ≤ ‖x‖_∞ + ‖y‖_∞，对左边取 max 即得 ‖x+y‖_∞ ≤ ‖x‖_∞ + ‖y‖_∞。□", "rk": "s19"}, {"id": "5-证明3", "ch": "c5", "day": "12.12", "tp": "proof", "q": "设 A 是 n 阶方阵，j = √−1，证明矩阵欧拉公式 e^{jA} = cos A + j sin A（8分）。", "a": "<b>证明思路（按幂级数定义展开，按奇偶项分组）：</b><br>e^{jA} = ∑_{k=0}^∞ (jA)ᵏ/k! = ∑_{m=0}^∞ (jA)^{2m}/(2m)! + ∑_{m=0}^∞ (jA)^{2m+1}/(2m+1)!。<br>利用 j^{2m} = (−1)ᵐ，j^{2m+1} = j(−1)ᵐ：<br>上式 = ∑ (−1)ᵐ A^{2m}/(2m)! + j·∑ (−1)ᵐ A^{2m+1}/(2m+1)! = cos A + j sin A。□", "rk": "s19"}, {"id": "5-证明4", "ch": "c5", "day": "12.12", "tp": "proof", "q": "设可逆方阵 S ∈ C^{n×n}，‖·‖_M 是矩阵范数，证明 ‖A‖ = ‖S⁻¹AS‖_M 也是矩阵范数。", "a": "<b>证明思路（四条矩阵范数公理）：</b><br>1. <b>正定性</b>：‖S⁻¹AS‖_M ≥ 0，为 0 ⇔ S⁻¹AS = O ⇔ A = O（因 S 可逆）。<br>2. <b>齐次性</b>：‖S⁻¹(kA)S‖_M = |k|·‖S⁻¹AS‖_M。<br>3. <b>三角不等式</b>：‖S⁻¹(A+B)S‖_M = ‖S⁻¹AS + S⁻¹BS‖_M ≤ ‖A‖ + ‖B‖。<br>4. <b>相容性（次乘性）</b>：‖S⁻¹(AB)S‖_M = ‖(S⁻¹AS)(S⁻¹BS)‖_M ≤ ‖S⁻¹AS‖_M·‖S⁻¹BS‖_M = ‖A‖·‖B‖。□", "rk": "s19"}, {"id": "6-1", "ch": "c6", "day": "12.12", "tp": "tf", "ok": true, "q": "设矩阵 A ∈ C^{n×n}, B ∈ C^{m×m}，则 det(A⊗B) = (det A)ᵐ (det B)ⁿ。", "a": "Kronecker 积行列式交叉次方公式，直接判对。", "rk": "s16"}, {"id": "6-2", "ch": "c6", "day": "12.12", "tp": "tf", "ok": true, "q": "设矩阵 A ∈ C^{n×n}，则 e^{I⊗A} = I⊗e^A。", "a": "I⊗A 是分块对角阵 diag(A,…,A)，直接对每块取指数即得 diag(e^A,…,e^A) = I⊗e^A。", "rk": "s16"}, {"id": "6-填空1", "ch": "c6", "day": "12.12", "tp": "fill", "q": "设 A = [[1,-2],[-1,0]], B = [[0,1],[1,0]]，则 A⊗B 的全部特征值是？", "a": "<b>2, −2, 1, −1</b>（A 特征值 2, −1；B 特征值 1, −1；两两相乘）。", "rk": "s16"}, {"id": "6-填空2", "ch": "c6", "day": "12.12", "tp": "fill", "q": "设 A∈C^{2×2} 特征值为 −1,1，B∈C^{3×3} 特征值为 1,1,2，则 det(A⊗B) 与 tr(A⊗B) 分别为？", "a": "<b>det(A⊗B) = (−1)³·2² = −4</b>；<b>tr(A⊗B) = tr(A)·tr(B) = 0 × 4 = 0</b>。", "rk": "s16"}, {"id": "6-填空3", "ch": "c6", "day": "12.12", "tp": "fill", "q": "设 A = [[1,0],[0,1]], B = [[0,1],[1,0]]，则 A⊗B 的全部特征值是？", "a": "<b>1, 1, −1, −1</b>（A 特征值 1, 1；B 特征值 1, −1）。", "rk": "s16"}];
 
 const MN_STEP_MAP = {};
+
+const MN_SCHED = [
+  ['12.4（今天）','第1章（回炉）','c1','刷完第1章 16判断 + 3填空 + 4解答大题'],
+  ['12.5','第2章（过关）','c2','刷完第2章 4判断 + 5填空 + 5解答大题'],
+  ['12.6','第3章上','c3','刷完第3章 10判断 + 8填空 + LDU/旋转/反射/前4道QR'],
+  ['12.7','第3章下','c3','刷完第3章剩余 3道QR + SVD 综合大题'],
+  ['12.8（缓冲）','第1–3章复盘','all','不学新题！重做第1–3章标「✗」的错题，默写起手式'],
+  ['12.9','第4章（16分大题）','c4','刷完第4章 4判断 + 3填空 + 7道16分满秩/A⁺/方程组大题'],
+  ['12.10','第5章上','c5','刷完第5章 8判断 + 10填空 + 4道收敛矩阵与幂级数大题'],
+  ['12.11','第5章下','c5','刷完第5章 12道矩阵函数、反求与微分方程组大题'],
+  ['12.12','第6章 + 证明题','c6','刷完第6章 2判断 + 3填空；通览各章 16道证明题记思路'],
+  ['12.13','判断题总攻','all','把本册全部 44道判断题重刷一遍，目标正确率 ≥ 90%'],
+  ['12.14–16','错题清零 + 模考','all','全真限时重算所有标「✗」的大题；背熟底层规则与做题模板'],
+  ['12.17','考前收口','all','不做新题！只翻本册错题和网页端「20类做题规则」']
+];
+function mnToggleDay(i){
+  if(!S.ipadPlan) S.ipadPlan = {};
+  if(S.ipadPlan[i]) delete S.ipadPlan[i]; else S.ipadPlan[i] = 1;
+  save();
+  renderManual();
+}
+
 MANUAL_STEPS.forEach(s => { MN_STEP_MAP[s.k] = s; });
 
 let MN_TAB = 'qa';
@@ -3833,6 +3920,7 @@ function renderManual(){
   h += '<button class="'+(MN_TAB==='rules'?'on':'')+'" onclick="mnTab(\'rules\')">二、10大底层规则</button>';
   h += '<button class="'+(MN_TAB==='steps'?'on':'')+'" onclick="mnTab(\'steps\')">三、20类做题规则</button>';
   h += '<button class="'+(MN_TAB==='qa'?'on':'')+'" onclick="mnTab(\'qa\')">四、42页全套答案（135题）</button>';
+  h += '<button class="'+(MN_TAB==='pdf'?'on':'')+'" onclick="mnTab(\'pdf\')">五、iPad 手写本 PDF & 打卡表</button>';
   h += '</div>';
 
   if(MN_TAB === 'symbols'){
@@ -3910,6 +3998,28 @@ function renderManual(){
       h += '</div>';
     });
     h += '</div>';
+   } else if(MN_TAB === 'pdf'){
+    const pd = (S && S.ipadPlan) || {};
+    const doneDays = Object.keys(pd).length;
+    h += '<h3 class="sec-title" style="margin-top:14px"><span class="no">05</span>iPad 手写本 PDF 与 12.4–12.17 刷题打卡表<small>已完成 '+doneDays+' / '+MN_SCHED.length+' 天</small></h3>';
+    h += '<div class="mn-pdf-bar"><div><h4>矩阵论 42 页全套真题按章归类手写本（iPad 点阵版 · 40 页）</h4><p>100% 对应本页 135 道真题，每题自带点阵手写演算区与右上角自查框，推荐下载导入 GoodNotes / Notability 刷题。</p></div>';
+    h += '<div class="mn-pdf-acts"><a class="btn btn-p" href="assets/pdf/matrix-ipad-workbook.pdf" download="矩阵论42页全套真题按章归类手写本（iPad完整版）.pdf">⬇ 下载 iPad 手写本 PDF</a><a class="btn btn-o" href="assets/pdf/matrix-ipad-workbook.pdf" target="_blank" rel="noopener">新窗口全屏打开</a></div></div>';
+
+    h += '<table class="mn-sched"><thead><tr><th style="width:14%">日期</th><th style="width:18%">主攻章节</th><th>对应刷题任务</th><th style="width:12%">直达答案</th><th style="width:10%">打卡</th></tr></thead><tbody>';
+    MN_SCHED.forEach((r, idx) => {
+      const done = !!pd[idx];
+      h += '<tr class="'+(done?'done':'')+'">';
+      h += '<td style="font-family:var(--mono);color:var(--blue2)">'+esc(r[0])+'</td>';
+      h += '<td><b>'+esc(r[1])+'</b></td>';
+      h += '<td>'+esc(r[3])+'</td>';
+      h += '<td><a onclick="mnJumpQA(\''+r[2]+'\',\''+(idx===9?'tf':'all')+'\')">去对照 →</a></td>';
+      h += '<td style="text-align:center"><input type="checkbox"'+(done?' checked':'')+' onchange="mnToggleDay('+idx+')" aria-label="完成打卡"></td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '<h4 style="font-family:var(--serif);font-size:17px;color:#F3E8D2;margin:16px 0 8px">在线预览 iPad 手写本 PDF</h4>';
+    h += '<iframe class="mn-pdf-frame" src="assets/pdf/matrix-ipad-workbook.pdf#view=FitH" title="矩阵论 iPad 手写本 PDF"></iframe>';
   } else {
     h += '<div class="mn-bar">';
     h += '<input class="mn-search" id="mn-search" placeholder="搜索题号、章节或关键词（如：3-计算11、盖尔圆、SVD、满秩、欧拉…）" value="'+esc(MN_Q)+'">';
