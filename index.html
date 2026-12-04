@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>矩阵论 · 英语｜互动学习站</title>
+<title>学习站 · 矩阵论 · ACCA SBR · 英语</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D4E89'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23F6F1E3' font-family='Georgia,serif'%3Eλ%3C/text%3E%3C/svg%3E">
 <style>
 /* ============ 设计变量：演算纸 + 墨蓝 + 批注红 ============ */
@@ -1001,6 +1001,42 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
 .mn-sched input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--blue)}
 .mn-sched a{color:var(--blue2);font-weight:600;cursor:pointer}
 
+
+/* ============ 多学科首页与 ACCA SBR 模块 ============ */
+.hm-entries.tri{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){.hm-entries.tri{grid-template-columns:1fr}}
+.hm-card.sbr .hgo{color:#8ED6B7}
+.hm-card.sbr .hwm{color:rgba(127,198,166,.11);font-size:88px;right:14px;bottom:8px}
+.hm-card.sbr:hover{border-color:rgba(127,198,166,.48)}
+
+.sbr-wrap{max-width:1040px;margin:0 auto}
+.sbr-hero{background:linear-gradient(155deg,#132227,#0E1722 55%,#131A29);border:1px solid rgba(127,198,166,.26);border-radius:16px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.sbr-hero .kick{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:#8ED6B7;margin-bottom:6px}
+.sbr-hero h2{font-family:var(--serif);font-size:26px;color:#F4F2EA;margin-bottom:8px}
+.sbr-hero p{font-size:13.6px;color:var(--ink2);line-height:1.8}
+.sbr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:760px){.sbr-kpis{grid-template-columns:repeat(2,1fr)}}
+.sbr-kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.sbr-kpi b{display:block;font-family:var(--serif);font-size:20px;color:#A8DFC6;line-height:1.25}
+.sbr-kpi span{font-size:11.5px;color:var(--muted)}
+.sbr-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+@media(max-width:760px){.sbr-grid2{grid-template-columns:1fr}}
+.sbr-box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 19px;box-shadow:var(--shadow);margin-bottom:12px}
+.sbr-box h4{font-family:var(--serif);font-size:17px;color:#F3EFE4;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sbr-tag{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(127,198,166,.15);color:#A8DFC6;border:1px solid rgba(127,198,166,.35)}
+.sbr-tag.gold{background:var(--blue-bg);color:var(--blue2);border-color:rgba(217,178,106,.35)}
+.sbr-tag.red{background:var(--red-bg);color:var(--red);border-color:rgba(224,128,111,.35)}
+.sbr-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.3px}
+.sbr-tbl th,.sbr-tbl td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;line-height:1.65}
+.sbr-tbl th{background:rgba(127,198,166,.10);color:#A8DFC6;font-weight:600}
+.sbr-tbl td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.sbr-tbl tr.tot td{background:rgba(217,178,106,.08);font-weight:700;color:#F5E5C2}
+.sbr-case{background:rgba(255,255,255,.025);border-left:3px solid #7FC6A6;border-radius:0 9px 9px 0;padding:10px 13px;margin:8px 0;font-size:13.4px;color:var(--ink2);line-height:1.8}
+.sbr-ans{background:var(--card2);border:1px dashed var(--line2);border-radius:10px;padding:13px 15px;margin-top:10px;font-size:13.8px;line-height:1.85;color:#D3DAE6}
+.sbr-ans.hide{display:none}
+.sbr-ans b{color:#F3DFB6}
+.sbr-hl{border:2px solid #7FC6A6 !important;box-shadow:0 0 0 3px rgba(127,198,166,.18) !important}
+
 </style>
 </head>
 <body>
@@ -1010,15 +1046,16 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#/home">
-      <span class="logo">λ</span>
-      <span>矩阵论 · 英语<small>矩阵论复习 + 英语学习</small></span>
+      <span class="logo">学</span>
+      <span>学习站<small>矩阵论 · ACCA SBR · 英语</small></span>
     </a>
     <nav class="nav" id="topnav">
       <a href="#/home" data-nav="home">首页</a>
-      <a href="#/manual" data-nav="manual">真题解析</a>
+      <a href="#/manual" data-nav="manual">矩阵论</a>
+      <a href="#/sbr" data-nav="sbr">ACCA SBR</a>
+      <a href="#/cet4" data-nav="cet4">英语学习</a>
       <a href="#/examples" data-nav="examples">例题演示</a>
       <a href="#/tools" data-nav="tools">矩阵工具</a>
-      <a href="#/cet4" data-nav="cet4">英语学习</a>
     </nav>
   </div>
 </header>
@@ -1028,23 +1065,31 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
   <div class="container">
     <div class="hm-hero">
       <div class="hm-badge-row">
-        <span class="hm-pill">MATRIX THEORY · ENGLISH</span>
-        <span class="hm-pill soft" id="hm-countdown">距离 12 月 18 日考试倒计时计算中…</span>
+        <span class="hm-pill">STUDY HUB · 个人综合学习站</span>
+        <span class="hm-pill soft" id="hm-countdown">距离 12 月 18 日矩阵论考试倒计时计算中…</span>
       </div>
-      <h1>一天推一格，<br>两科稳步通关</h1>
-      <p>左边专攻矩阵论 42 页全套真题：符号词典、10 大底层规则、20 类做题模板、135 题答案与 iPad 点阵手写本；右边持续推进英语 1000 高频词、作文与真人听写。</p>
+      <h1>学习站</h1>
+      <p>把核心备考科目收在一处：矩阵论 42 页全套真题与 iPad 手写本、ACCA SBR 战略商业报告（含 IFRS 18 / S1 & S2 与整套 100 分真题精解），以及英语 1000 高频词与听写。</p>
     </div>
-    <div class="hm-entries">
+    <div class="hm-entries tri">
       <a class="hm-card" href="#/manual">
         <div class="hnum">01 · MATRIX THEORY</div>
-        <h2>矩阵论真题解析</h2>
-        <p>42 页汇总真题 100% 覆盖（44 判断 + 32 填空 + 43 解答 + 16 证明），每题直达对应做题规则，支持遮挡自测、错题打卡与 iPad 手写本 PDF 下载。</p>
-        <div class="hstat"><span>已做对真题<b id="hm-mn-ok">0 / 135</b></span><span>待重算错题<b id="hm-mn-err">0</b></span></div>
-        <div class="hgo">进入真题解析手册 →</div>
+        <h2>矩阵论</h2>
+        <p>42 页汇总真题 100% 覆盖（135 题），含 26 条符号词典、10 大底层规则、20 类做题模板双向跳转，以及 37 页原版 iPad 手写本 PDF。</p>
+        <div class="hstat"><span>已做对<b id="hm-mn-ok">0 / 135</b></span><span>待重算<b id="hm-mn-err">0</b></span></div>
+        <div class="hgo">进入矩阵论解析 →</div>
         <div class="hwm">λ</div>
       </a>
+      <a class="hm-card sbr" href="#/sbr">
+        <div class="hnum">02 · ACCA SBR (INT)</div>
+        <h2>ACCA SBR</h2>
+        <p>战略商业报告 2025/2026 新考纲：IFRS 18、IFRS S1 & S2、18 条核心准则词典、8 大拿分答题框架，以及 Q1–Q4 完整 100 分真题逐问精解。</p>
+        <div class="hstat"><span>已掌握小问<b id="hm-sbr-ok">0 / 15</b></span><span>待复盘<b id="hm-sbr-err">0</b></span></div>
+        <div class="hgo">进入 ACCA SBR →</div>
+        <div class="hwm">IFRS</div>
+      </a>
       <a class="hm-card en" href="#/cet4">
-        <div class="hnum">02 · ENGLISH</div>
+        <div class="hnum">03 · ENGLISH</div>
         <h2>英语学习</h2>
         <p>1000 个英语高频词，按话题编排。背词、词汇图鉴、9 篇作文、1000+ 句真人录音听写，所有学习进度保存在本机浏览器。</p>
         <div class="hstat"><span>已接触词汇<b id="hm-words">0 / 0</b></span><span>今日待复习<b id="hm-due">0</b></span></div>
@@ -1056,29 +1101,30 @@ input[type=checkbox]{width:15px;height:15px;padding:0;border:1px solid var(--lin
       <a class="hm-qcard" href="#/manual" onclick="MN_TAB='pdf'">
         <div class="hm-qic">PDF</div>
         <div>
-          <h4>iPad 42页手写本 PDF</h4>
-          <p>37 页正规矩阵排版 · 在线预览与一键下载 + 12.4–12.17 打卡表</p>
+          <h4>矩阵论 iPad 手写本</h4>
+          <p>37 页正规矩阵排版 · 在线预览下载 + 12.4–12.17 打卡表</p>
         </div>
       </a>
-      <a class="hm-qcard" href="#/examples">
-        <div class="hm-qic">例</div>
+      <a class="hm-qcard" href="#/sbr" onclick="SBR_TAB='exam'">
+        <div class="hm-qic">SBR</div>
         <div>
-          <h4>经典例题分步演示</h4>
-          <p>每一步讲清「做了什么 + 为什么这样做」，零基础补课专用</p>
+          <h4>SBR 整套真题精解</h4>
+          <p>Waitangi · Alban · Weller · Kandy（100 分全解析 + 规则跳转）</p>
         </div>
       </a>
       <a class="hm-qcard" href="#/tools">
         <div class="hm-qic">算</div>
         <div>
           <h4>矩阵互动计算工具台</h4>
-          <p>行列式分步展开 · 高斯消元化行最简形 · 特征多项式验算</p>
+          <p>行列式分步展开 · 高斯消元 · 特征多项式验算</p>
         </div>
       </a>
     </div>
-    <p class="hm-note">矩阵论题库 100% 对照《矩阵论复习资料汇总》（42 页）校验勘误；英语词条、插画与录音来自开源项目 Word Atlas（CC BY 4.0），离线可用。</p>
+    <p class="hm-note">所有学习进度、错题与打卡均保存在本机浏览器 localStorage，离线可用。ACCA SBR 考纲依据 ACCA Global 2025/2026–2026/2027 官方大纲与可考准则清单整理。</p>
   </div>
 </section>
 <section class="view" id="view-manual"></section>
+<section class="view" id="view-sbr"></section>
 <section class="view" id="view-examples"></section>
 <section class="view" id="view-tools"></section>
 <section class="view" id="view-cet4"></section>
@@ -2152,6 +2198,14 @@ function renderHome(){
     const tot=(typeof MANUAL_ITEMS!=='undefined')?MANUAL_ITEMS.length:135;
     el('hm-mn-ok', ok+' / '+tot);
     el('hm-mn-err', err);
+  }catch(e){}
+  try{
+    const ss=(S&&S.sbr)||{};
+    let sok=0,serr=0;
+    Object.keys(ss).forEach(k=>{if(ss[k]==='ok')sok++;if(ss[k]==='err')serr++;});
+    const stot=(typeof SBR_CASES!=='undefined')?SBR_CASES.length:15;
+    el('hm-sbr-ok', sok+' / '+stot);
+    el('hm-sbr-err', serr);
   }catch(e){}
   let seen=0,due=0,total=0;
   try{
@@ -4112,6 +4166,200 @@ function renderManual(){
 }
 VIEWS.manual = renderManual;
 if((location.hash||'').indexOf('#/manual')>=0){route();}
+
+
+// ============ 视图：ACCA SBR 战略商业报告 ============
+const SBR_STANDARDS = [{"code": "IFRS 18", "cat": "业绩与列报", "en": "Presentation and Disclosure in Financial Statements", "zh": "财务报表的列报与披露（已全面取代 IAS 1）", "core": "利润表强制划分为 Operating（经营）、Investing（投资）、Financing（筹资）三大类，新增「Operating profit」和「Profit before financing and income tax」两项强制小计；汇兑差额按产生该汇兑差额的项目所属类别分类；要求披露管理层业绩指标（MPMs）。", "trap": "2025.9 起全面取代 IAS 1！海外借款汇兑损益进 Financing，而非 Operating；联营企业收益进 Investing。"}, {"code": "IFRS 3", "cat": "合并报表", "en": "Business Combinations", "zh": "企业合并（商誉、公允价值调整、或有对价）", "core": "收购法：Goodwill = 支付对价（含或有对价公允价值）+ NCI（公允价值或净资产比例） − 可辨认净资产公允价值。收购日净资产公允价值上调会减少商誉，并产生后续额外折旧。", "trap": "或有对价（earn-out）无论支付可能性多低，收购日都必须按公允价值计入对价，不能因“不太可能达到”而忽略！"}, {"code": "IFRS 10", "cat": "合并报表", "en": "Consolidated Financial Statements", "zh": "合并财务报表（控制、不丧失控制权减持）", "core": "控制三要素：权力、可变回报、运用权力影响回报的能力。母公司减持子公司股权但保留控制权（如 90%→80%）属于所有者之间的权益交易，不确认损益，差额直接计入权益（SOCIE）。", "trap": "不丧失控制权减持绝不能在 P&L 或 OCI 中确认处置利得！"}, {"code": "IAS 21", "cat": "合并报表", "en": "The Effects of Changes in Foreign Exchange Rates", "zh": "汇率变动的影响（境外经营折算与重分类）", "core": "境外子公司报表折算产生的汇兑差额计入 OCI（可重分类进损益）；当处置境外子公司（丧失控制权）时，累计汇兑差额必须从 OCI 重分类（recycle）计入合并损益 P&L。", "trap": "单笔外币货币性项目（如外币借款）汇兑差额进 P&L（按 IFRS 18 分类）；境外子公司折算差额进 OCI，处置时转入 P&L！"}, {"code": "IAS 36", "cat": "资产与负债", "en": "Impairment of Assets", "zh": "资产减值（CGU 与商誉减值）", "core": "可收回金额 = max(公允价值减处置费用, 使用价值)。减值损失先冲减商誉，剩余按账面价值比例分摊至其他资产。NCI 按公允价值计量时，商誉减值按持股比例由母公司和 NCI 共担。", "trap": "若 NCI 按净资产比例法计量，商誉减值前需先做 notional gross-up，且减值 100% 归母公司；NCI 按公允价值计量则直接比账面并按比例分摊！"}, {"code": "IAS 37", "cat": "资产与负债", "en": "Provisions, Contingent Liabilities & Assets", "zh": "预计负债、或有负债与或有资产（弃置费用）", "core": "确认三条件：现时义务（法定义务或推定义务 constructive obligation）+ 经济利益很可能流出 + 金额可靠计量。弃置费用按现值计入预计负债并资本化至固定资产（IAS 16），后续计提折旧与利息摊销。", "trap": "没有法律义务≠没有义务！过往一贯环保拆迁做法构成推定义务（constructive obligation），必须计提预计负债！"}, {"code": "IFRS S1", "cat": "可持续与伦理", "en": "General Requirements for Sustainability-related Financial Information", "zh": "可持续相关财务信息披露一般要求", "core": "四大支柱：Governance（治理）、Strategy（战略）、Risk Management（风险管理）、Metrics & Targets（指标与目标）。披露主体范围必须与合并财务报表完全一致。", "trap": "收购新子公司后，可持续报告边界必须同步并入新子公司，绝不能照抄去年模板！"}, {"code": "IFRS S2", "cat": "可持续与伦理", "en": "Climate-related Disclosures", "zh": "气候相关披露", "core": "要求披露实体风险（Physical risks）与转型风险（Transition risks）、Scope 1/2/3 温室气体排放、气候韧性情景分析以及碳中和目标与转型计划。", "trap": "清洁能源集团收购燃煤电厂会剧烈改变 Scope 1 排放与转型风险（碳税、搁浅资产），必须全面更新 S2 披露！"}, {"code": "IFRS 15", "cat": "业绩与列报", "en": "Revenue from Contracts with Customers", "zh": "客户合同收入（五步法、时段确认、可变对价）", "core": "五步法：识别合同 → 识别履约义务 → 确定交易价格（含可变对价约束）→ 分摊价格 → 确认收入。在客户土地上建造资产属于「某一时段内（over time）」履约。", "trap": "员工失误造成的异常返工/材料损坏成本（abnormal waste）必须当期直接费用化，不得资本化或计入履约进度！"}, {"code": "IAS 12", "cat": "资产与负债", "en": "Income Taxes", "zh": "所得税（递延所得税资产与亏损结转）", "core": "未弥补税务亏损仅在「很可能（probable）」有足够未来应纳税所得额可抵扣时才确认 DTA。近期连续亏损属于强负面证据，必须有「令人信服的其他证据（convincing other evidence）」才可确认。", "trap": "股份支付（IFRS 2）的 DTA 按期末内在价值估算税基；超过累计费用部分的递延税贷记权益（Equity）而非 P&L！"}, {"code": "IAS 19", "cat": "资产与负债", "en": "Employee Benefits", "zh": "雇员福利（设定受益计划 DB Plan）", "core": "当期服务成本进 Operating；净利息（期初净负债 × 折现率）进 Financing；重计量利得/损失（Remeasurement）进 OCI（永不重分类进 P&L）；缴费减少净负债，发放福利对净负债净影响为 0。", "trap": "别把企业缴费（contributions）当成费用！缴费是 Dr 净设定受益负债 Cr 现金。"}, {"code": "IFRS 2", "cat": "业绩与列报", "en": "Share-based Payment", "zh": "股份支付（以权益结算期权）", "core": "以权益结算（Equity-settled）按「授予日公允价值（grant-date FV）」计量，每个资产负债表日按最新预计可行权人数 × 进度确认费用：Dr 费用 Cr 权益（SBP Reserve）。", "trap": "期末期权公允价值变动对以权益结算的股份支付完全忽略！且它是非现金费用，现金流量表经营活动需加回。"}, {"code": "IFRS 9", "cat": "资产与负债", "en": "Financial Instruments", "zh": "金融工具（分类、ECL 减值与套期）", "core": "金融资产按业务模式 + SPPI 分为摊余成本、FVOCI、FVTPL；预期信用损失（ECL）三阶段模型（12个月 vs 存续期）。企业合并中现金支付的或有对价属于 FVTPL 金融负债。", "trap": "权益工具指定 FVOCI 后，处置利得永不重分类进 P&L（与债务工具 FVOCI 相反）。"}, {"code": "IFRS 16", "cat": "资产与负债", "en": "Leases", "zh": "租赁（使用权资产与租赁负债）", "core": "承租人确认使用权资产（ROU Asset）和租赁负债（未来租赁付款额现值）；售后租回（Sale & Leaseback）按 IFRS 15 判断是否构成销售。", "trap": "折现率优先用租赁内含利率，无法确定时才用增量借款利率（IBR）。"}, {"code": "IFRS 5", "cat": "业绩与列报", "en": "Non-current Assets Held for Sale & Discontinued Operations", "zh": "持有待售非流动资产与终止经营", "core": "满足立即可售且极可能 12 个月内出售时划为持有待售，停止折旧，按账面价值与「公允价值减出售费用」孰低计量。", "trap": "终止经营需在利润表单独列示单行净利润，并重述比较期。"}, {"code": "IFRS 13", "cat": "业绩与列报", "en": "Fair Value Measurement", "zh": "公允价值计量（三级层次与主要市场）", "core": "脱手价格（Exit price），基于市场参与者视角；优先主要市场（Principal market），无主要市场看最有利市场；三级输入值（Level 1 活跃市场报价最高）。", "trap": "交易费用（Transaction costs）不扣减公允价值，但运输费用要扣减！"}, {"code": "IAS 28 / IFRS 11", "cat": "合并报表", "en": "Associates & Joint Arrangements", "zh": "联营企业与合营安排", "core": "重大影响（通常 20%–50%）用权益法（Equity method），按 IFRS 18 联营收益列报在 Investing 类别；共同控制区分合营企业（JV，权益法）与共同经营（JO，按份额合并资产负债）。", "trap": "集团与联营企业之间的内部交易未实现利润，只需抵销集团持股比例部分！"}, {"code": "ACCA Ethics", "cat": "可持续与伦理", "en": "ACCA Code of Ethics and Conduct", "zh": "职业道德五大原则与五大威胁", "core": "五大原则：Integrity（诚信）、Objectivity（客观）、Professional Competence & Due Care（专业胜任与勤勉）、Confidentiality（保密）、Professional Behaviour（专业行为）。", "trap": "Q2 必考 8+2 分！绝不能只背原则，必须结合案例指出具体威胁（如胁迫/自身利益）并写出分步升级行动方案！"}];
+const SBR_TEMPLATES = [{"k": "t1", "no": "模板 01", "title": "Q1 合并报表调整与公允价值/商誉减值五步法", "refs": "Q1(a), Q1(b), Q1(e)", "body": "① <b>列基准</b>：读清收购日、持股比例、NCI 计量方法（公允价值法 vs 净资产比例法）；<br>② <b>公允价值调整</b>：净资产 FV 上调 → 商誉等额减少 → 后续按剩余年限补提折旧（Operating costs），NCI 按比例分摊；<br>③ <b>商誉与 CGU 减值</b>：CGU 账面 = 期末净资产 + 商誉；与可收回金额比较得减值 → 先冲商誉 → FV 法下母公司与 NCI 按比例分摊；<br>④ <b>逐行调表</b>：按 IFRS 18 三大类（Operating / Investing / Financing）与 OCI 两类（不可重分类 / 可重分类）逐项加减；<br>⑤ <b>双重勾稽</b>：总利润 = 母公司 + NCI；总综合收益 = 利润 + OCI = 母公司 TCI + NCI TCI。", "tip": "SBR 中 Q1 的电子表格分值约 10–14 分，哪怕文字没写完也一定要把表勾平！"}, {"k": "t2", "no": "模板 02", "title": "IFRS 18 利润表新结构与汇兑损益分类", "refs": "Q1(c)", "body": "① <b>亮明新准则</b>：IFRS 18 取代 IAS 1，利润表强制分为 Operating、Investing、Financing 三大类；<br>② <b>汇兑分类原则</b>：外币交易汇兑差额归入「产生该差额的基础项目所属类别」——例如海外借款汇兑损益归入 <b>Financing</b>；<br>③ <b>境外子公司折算差额</b>：按 IAS 21 计入 <b>OCI（可重分类进损益）</b>，绝不进 Operating；<br>④ <b>写清调账方向</b>：先从 Operating costs 冲回原错误入账净额，再分别重分类至 Financing 与 OCI。", "tip": "IFRS 18 是 2025/2026 考官报告中得分最低的高频新考点，写准三大类名称直接稳拿分！"}, {"k": "t3", "no": "模板 03", "title": "股权变动（不丧失控制权减持 vs 处置境外子公司）", "refs": "Q1(d), Q3(b)", "body": "① <b>保留控制权减持（IFRS 10，如 90%→80%）</b>：属于权益交易，<b>P&L 和 OCI 均不确认损益</b>！调增 NCI（减持比例 × 处置日净资产与商誉之和），对价与 NCI 增额的差额直接计入母公司权益（SOCIE）；<br>② <b>丧失控制权处置境外子公司（IFRS 10 + IAS 21）</b>：损益 = 处置对价 − 处置日净资产 − 商誉 + <b>从 OCI 重分类转入 P&L 的累计汇兑利得（或减损失）</b>。", "tip": "先看「有没有丧失控制权」！保留控制权=权益交易；丧失控制权=确认处置损益+重分类累计 FX！"}, {"k": "t4", "no": "模板 04", "title": "Q2 职业道德与行动方案（8+2 职业技能分拿满模板）", "refs": "Q2(c)", "body": "① <b>识别情境与关系</b>：点明当事人角色（如新入职 ACCA 会员 vs 财务总监上司）与具体会计/披露违规事实；<br>② <b>匹配威胁（Threats）</b>：Intimidation（胁迫威胁，上司施压）、Self-interest（自身利益，担心试用期/职位）、Familiarity/Advocacy；<br>③ <b>指出违背原则（Principles）</b>：Integrity、Objectivity、Professional Competence & Due Care、Professional Behaviour；<br>④ <b>分步升级行动（Escalation）</b>：准备 IFRS 依据 → 先私下专业沟通 → 拒绝则上报审计委员会/非执行董事 → 全程留痕记录 → 咨询 ACCA 伦理热线/法律意见 → 拒绝在误导报表上签字，万不得已辞职。", "tip": "2 分职业技能分看「紧贴案例 + 行动务实可落地」，切忌空喊口号！"}, {"k": "t5", "no": "模板 05", "title": "IFRS S1 & S2 可持续与气候披露影响分析", "refs": "Q2(b)", "body": "① <b>报告边界一致（IFRS S1）</b>：可持续报告实体范围必须与合并财务报表一致，新收购子公司必须并入；<br>② <b>业务模式与风险变化（IFRS S2）</b>：分析碳排放（Scope 1/2/3）、转型风险（碳税、监管、搁浅资产）与实体风险；<br>③ <b>四大支柱更新</b>：Governance、Strategy、Risk Management、Metrics & Targets（原有净零目标/转型计划需修订）；<br>④ <b>信息互联（Connectivity）</b>：可持续报告里的弃置/转型假设必须与财报中的预计负债（IAS 37）和资产减值（IAS 36）保持一致。", "tip": "看到「照抄去年报告」「新收购高碳业务」立刻触发边界一致 + S2 转型风险 + Connectivity！"}, {"k": "t6", "no": "模板 06", "title": "IFRS 15 建造合同（时段确认 + 可变对价 + 异常成本）", "refs": "Q3(a)", "body": "① <b>判时段 vs 时点</b>：客户控制建造中资产（建在客户土地上）⇒ Over time（按履约进度确认收入）；<br>② <b>算交易价格</b>：固定对价 ± 可变对价（延期罚款按最可能金额/期望值扣减，注意「full month」字眼）；<br>③ <b>成本区分</b>：正常材料人工与专用设备折旧进成本；<b>员工过失导致的异常返工/浪费成本</b>当期直接费用化（IFRS 15.98）；<br>④ <b>算合同资产/负债</b>：已收款 > 已确认收入 ⇒ Contract Liability（流动负债）；反之 ⇒ Contract Asset。", "tip": "专用设备若完工后还能用于其他项目，按自身使用寿命（如 5 年）提折旧，不按合同期！"}, {"k": "t7", "no": "模板 07", "title": "IAS 12 递延所得税资产（税务亏损结转）讨论框架", "refs": "Q3(c)", "body": "① <b>准则门槛</b>：未弥补税务亏损确认 DTA 必须满足未来有「很可能（probable）」的应纳税所得额；<br>② <b>历史亏损红线</b>：近期连续亏损属于强负面证据，需提供「令人信服的其他证据（convincing other evidence）」；<br>③ <b>逐条批驳管理层理由</b>：本期微利来自非经常性利得？亏损即将到期？预算盲目乐观且无约束力订单？缺乏税务筹划机会？DTA 占净资产比例过高（如 40%）？<br>④ <b>明确结论</b>：不满足确认条件，应转销 DTA 计入当期所得税费用。", "tip": "SBR 讨论题每抓出 1 个案例中的反面事实并联系 IAS 12，就稳拿 1 分！"}, {"k": "t8", "no": "模板 08", "title": "IAS 19 设定受益计划 + IFRS 2 股份支付 + 投资者视角", "refs": "Q4(a), Q4(b), Q4(c), Q4(d)", "body": "① <b>IAS 19 净负债调节表</b>：期初净负债 + 当期服务成本（Operating）+ 净利息（期初净负债×折现率，Financing）− 企业缴费 = 预计期末净负债；与实际期末净负债（DBO−PA）的差额即 <b>Remeasurement（进 OCI 不可重分类）</b>；<br>② <b>IFRS 2 权益结算分录</b>：预计最终可行权人数 × 股数 × <b>授予日公允价值</b> × (已过年数/等待期)；<br>③ <b>投资者视角（2分职业分）</b>：用通俗非行话向投资者解释「财务波动性、现金流占用、股权稀释、估值主观性、激励扭曲」。", "tip": "对投资者解释时避免堆砌准则编号，重点讲「对现金流、分红、每股收益和风险的影响」！"}];
+const SBR_CASES = [{"id": "Q1(a)", "qgrp": "Q1 Waitangi (30分)", "marks": "4分", "tk": "t1", "title": "Zaakirah 收购日公允价值调整对商誉与合并利润表的影响", "case": "20X5.10.1 收购 Zaakirah 80% 股权。收购日净资产账面 $5m、公允价值 $6m，差额 $1m 源于 PPE（剩余寿命 4 年）。公允价值调整尚未入账，折旧归入 Operating costs，商誉未减值。", "ans": "<b>1. 对收购日商誉的影响（IFRS 3）：</b><br>可辨认净资产公允价值增加 <b>$1,000k</b>（$6m − $5m），因此收购日商誉<b>减少 $1,000k</b>。<br><b>2. 对 20X6.9.30 合并 SOCI 的影响：</b><br>• 需补提 1 年额外折旧：$1,000k ÷ 4 年 = <b>$250k</b>，计入 <b>Operating costs</b>（Dr Operating costs $250k, Cr PPE $250k）。<br>• 净利润减少 $250k，其中归属母公司（80%）减少 <b>$200k</b>，归属 NCI（20%）减少 <b>$50k</b>。"}, {"id": "Q1(b)", "qgrp": "Q1 Waitangi (30分)", "marks": "4分", "tk": "t1", "title": "Jenny 商誉计算、CGU 减值测试及合并账务处理", "case": "20X5.10.1 支付 $10m 收购 Jenny 60%（总股本 100 万股，当日股价 $4），净资产公允价值 $8m，NCI 按公允价值计量。期末 Jenny CGU 净资产 $10m，可收回金额 $11.6m。", "ans": "<b>1. 收购日商誉计算（IFRS 3）：</b><br>• 支付对价 = $10,000k<br>• NCI 公允价值 = 40% × 1,000,000 × $4 = $1,600k<br>• 减：可辨认净资产公允价值 = ($8,000k)<br>• <b>商誉 Goodwill = $3,600k（$3.6m）</b>。<br><b>2. 期末减值测试（IAS 36）：</b><br>• CGU 账面价值 = 期末净资产 $10,000k + 商誉 $3,600k = <b>$13,600k</b><br>• 可收回金额 = $11,600k ⇒ <b>减值损失 = $2,000k（$2.0m）</b>。<br><b>3. 账务处理：</b><br>• 减值优先冲减商誉（商誉由 $3,600k 减至 $1,600k），全额 $2,000k 计入 <b>Operating costs</b>。<br>• 因 NCI 采用<b>公允价值法</b>，减值按持股比例分摊：归属母公司（60%）<b>$1,200k</b>，归属 NCI（40%）<b>$800k</b>。"}, {"id": "Q1(c)", "qgrp": "Q1 Waitangi (30分)", "marks": "4分", "tk": "t2", "title": "按 IFRS 18 重新分类汇兑差额", "case": "汇兑净损失 $180k（包含海外借款汇兑损失 $200k + 100% 境外子公司折算汇兑利得 $20k），管理层将其全部计入了 Operating costs。", "ans": "<b>1. IFRS 18 分类原则：</b>外币交易汇兑差额应分类至「产生该汇兑差额的基础项目所属类别」。<br><b>2. $200k 海外借款汇兑损失：</b>借款属于筹资负债，应从 Operating costs 重分类至 <b>Financing（筹资类别）</b>（列报在 Profit before financing and income tax 之后）。<br><b>3. $20k 境外子公司折算利得（IAS 21）：</b>属于境外经营财务报表折算差额，不得计入 P&L，应重分类至 <b>OCI（可重分类进损益项目）</b>；因系 100% 子公司，100% 归属母公司。<br><b>4. 调表分录汇总：</b>Operating costs <b>冲回 +$180k</b>；Financing 增加费用 <b>−$200k</b>；OCI（可重分类）增加 <b>+$20k</b>。"}, {"id": "Q1(d)", "qgrp": "Q1 Waitangi (30分)", "marks": "7分", "tk": "t3", "title": "减持 Hassan 10% 股权（90%→80%）的合并会计处理", "case": "原支付 $90m 收购 Hassan 90%（NCI 按 FV 计量）。本期出售 10% 股权获 $25m，管理层把差额 $15m 作为利得计入了集团 OCI。出售日 Hassan 净资产 $170m、NCI $13.5m、商誉 $10m。", "ans": "<b>1. 定性（IFRS 10）：</b>持股由 90% 降至 80%，Waitangi <b>仍保留控制权</b>，属于所有者之间的<b>权益交易（Equity transaction）</b>，不得在 P&L 或 OCI 中确认任何利得！<br><b>2. 冲回错误 OCI：</b>必须将误计入 OCI 的 <b>$15,000k 处置利得全额冲销</b>。<br><b>3. 正确的权益调整（计入 SOCIE）：</b><br>• 收到处置对价 = <b>$25,000k</b><br>• 减：转入 NCI 的账面价值 = 10% ×（净资产 $170m + 商誉 $10m）= <b>$18,000k</b>（注：IFRS 10 B96 要求调整 NCI 以反映其在子公司净资产及商誉中的相对权益变动）<br>• <b>直接计入母公司权益（Other components of equity / Retained earnings）的利得 = +$7,000k（$7m）</b>。<br>• 分录：Dr Cash $25m / Cr NCI $18m / Cr Parent Equity $7m。"}, {"id": "Q1(e)", "qgrp": "Q1 Waitangi (30分)", "marks": "11分", "tk": "t1", "title": "编制修正后的 Waitangi 集团合并综合收益表（SOCI）", "case": "基于 Exhibit 5 草稿表（净利润 $10,000k，TCI $25,250k），汇总 (a)–(d) 全部调整并重新分配母公司与 NCI。", "ans": "<table class='sbr-tbl'><thead><tr><th>项目（$'000）</th><th>草稿</th><th>调整说明</th><th>修正后</th></tr></thead><tbody><tr><td>Revenue & Cost of sales → Gross profit</td><td class='num'>20,000</td><td>无调整</td><td class='num'>20,000</td></tr><tr><td>Operating costs</td><td class='num'>-6,000</td><td>-250(Zaakirah折旧) -2,000(Jenny减值) +180(冲FX)</td><td class='num'>-8,070</td></tr><tr class='tot'><td>Operating profit</td><td class='num'>14,000</td><td>IFRS 18 强制小计</td><td class='num'>11,930</td></tr><tr><td>Income from associate (Investing)</td><td class='num'>400</td><td>无调整</td><td class='num'>400</td></tr><tr class='tot'><td>Profit before financing & tax</td><td class='num'>14,400</td><td>IFRS 18 强制小计</td><td class='num'>12,330</td></tr><tr><td>Financing (Interest -500 & FX loss -200)</td><td class='num'>-500</td><td>-200(海外借款汇兑损失)</td><td class='num'>-700</td></tr><tr><td>Profit before tax / Income tax (-3,900)</td><td class='num'>13,900</td><td>所得税不变 -3,900</td><td class='num'>11,630</td></tr><tr class='tot'><td>Profit for the year</td><td class='num'>10,000</td><td>净调减 -2,270</td><td class='num'>7,730</td></tr><tr><td>OCI（不可重分类）：Gain on sale / Reval PPE</td><td class='num'>15,250</td><td>-15,000(冲Hassan误记OCI)</td><td class='num'>250</td></tr><tr><td>OCI（可重分类）：Foreign operation FX</td><td class='num'>0</td><td>+20(100%境外子公司折算利得)</td><td class='num'>20</td></tr><tr class='tot'><td>Total Comprehensive Income (TCI)</td><td class='num'>25,250</td><td>Profit 7,730 + OCI 270</td><td class='num'>8,000</td></tr><tr><td>Profit 归属：母公司 / NCI</td><td class='num'>9,000 / 1,000</td><td>NCI: 1,000 -50 -800 = 150</td><td class='num'>7,580 / 150</td></tr><tr class='tot'><td>TCI 归属：母公司 / NCI</td><td class='num'>24,250 / 1,000</td><td>母公司: 7,580 + 270 = 7,850</td><td class='num'>7,850 / 150</td></tr></tbody></table>"}, {"id": "Q2(a)", "qgrp": "Q2 Alban Co (20分)", "marks": "7分", "tk": "t1", "title": "或有对价（Earn-out）与燃煤炉弃置费用的正确会计处理", "case": "20X5.11 收购燃煤发电厂 Fleetville。FD Linnea 称：① 盈利对赌现金或有对价“不太可能支付”故未确认；② 燃煤炉还能用 10 年且无法定义务故未提弃置费用，但 Fleetville 历史上一直环保拆迁同类电炉。", "ans": "<b>1. 或有对价（IFRS 3 & IFRS 9）：</b><br>• Linnea 做法<b>错误</b>！IFRS 3 要求收购日必须按<b>公允价值</b>确认或有对价并计入合并对价（增加商誉），「支付可能性低」只影响公允价值金额高低，不能作为不确认的理由。<br>• 因以现金结算，该或有对价属于金融负债（IFRS 9），后续按 <b>FVTPL</b> 重计量，公允价值变动计入 P&L。<br><b>2. 弃置费用（IAS 37 & IAS 16 & IFRS 3）：</b><br>• Linnea 做法<b>错误</b>！虽然没有法定义务，但 Fleetville 过去一贯环保拆迁同类电炉已形成<b>推定义务（Constructive obligation）</b>，且设备已建成即产生现时义务。<br>• 应在个别报表按未来 10 年后拆迁成本的<b>现值</b>确认预计负债（Dr PPE，Cr Provision），资本化金额按 10 年折旧，预计负债逐年计提折现利息（Financing）。<br>• 在合并报表中，属于收购日可辨认负债，按公允价值确认，进而<b>增加合并商誉</b>。"}, {"id": "Q2(b)", "qgrp": "Q2 Alban Co (20分)", "marks": "3分", "tk": "t5", "title": "收购 Fleetville 对可持续报告（IFRS S1 & S2）的影响", "case": "Alban 原为风光清洁能源集团，20X4 年可持续报告完全符合 IFRS S1 & S2。20X5 草稿照抄去年内容，未反映 11 月收购的燃煤电厂 Fleetville。", "ans": "<b>1. 报告边界违规（IFRS S1）：</b>可持续财务披露的报告主体范围必须与<b>合并财务报表保持一致</b>，Fleetville 已纳入合并，草稿遗漏其影响即不符合 IFRS S1。<br><b>2. 气候风险与排放剧变（IFRS S2）：</b>集团由纯清洁能源转为含高排放燃煤发电，必须全面更新披露：<br>• <b>Metrics & Targets</b>：Scope 1 温室气体排放大幅上升，原有减排/净零目标需重评；<br>• <b>Strategy & Risk Management</b>：新增重大<b>转型风险</b>（碳税、环保法规、搁浅资产风险）及未来 10 年弃置/转型资金计划（需与财报 IAS 37 预计负债保持信息互联 Connectivity）。"}, {"id": "Q2(c)", "qgrp": "Q2 Alban Co (20分)", "marks": "8+2职业分", "tk": "t4", "title": "Saint 面临的职业道德问题与解决行动方案", "case": "新入职的 ACCA 会员 Saint 发现直属上司（同为 ACCA 会员的 FD Linnea）亲自草拟的合并报表和可持续报告存在上述三处重大错报，外部审计师即将进场。", "ans": "<b>1. 识别威胁（Threats）：</b><br>• <b>Intimidation（胁迫威胁）</b>：Linnea 是直属上司且权位更高，Saint 新入职可能害怕顶撞上司影响考核/留任；<br>• <b>Self-interest（自身利益威胁）</b>：担忧工作保障而默许错报。<br><b>2. 违背的 ACCA 道德原则：</b><br>• <b>Integrity & Objectivity</b>：刻意隐瞒燃煤厂负债与碳排放会严重误导投资人和审计师；<br>• <b>Professional Competence & Due Care</b>：Linnea 作为 ACCA 会员无视 IFRS 3、IAS 37 及 IFRS S1/S2 准则；<br>• <b>Professional Behaviour</b>：不作为将损害会计行业声誉。<br><b>3. 分步行动方案（拿满 2 分职业技能分）：</b><br>① 整理客观证据与对应准则条文（IFRS 3/IAS 37/S1/S2）；<br>② 先与 Linnea <b>私下、专业沟通</b>，询问是否存在误解并建议在审计进场前修正；<br>③ 若 Linnea 拒绝，按治理层级上报<b>审计委员会 / 非执行董事 / 董事会</b>；<br>④ 全程保留书面沟通记录；<br>⑤ 必要时咨询 <b>ACCA 伦理热线</b>或法律顾问；绝不与虚假陈述产生关联，极端情况下考虑辞职。"}, {"id": "Q3(a)", "qgrp": "Q3 Weller (25分)", "marks": "12分", "tk": "t6", "title": "Rainbow 建造合同的 IFRS 15 收入、成本与资产负债计算", "case": "FYE 20X3.6.30。在 Rainbow 土地上建办公楼（18个月，20X3.1.1开工），收款：定金$6m + 20X3.6.30收$8m(完工30%) + 12.31收$8m + 20X4.6.30收$11m（每整月延期扣$1m）。1月购专用设备$16m（寿命5年，完工后可他用）；月直接成本$1.2m；4月因员工过失损毁材料产生一次性返工费$2m，预计推迟至 20X4.8.15 交付。", "ans": "<b>1. 确认时点：</b>建在客户土地上，客户在建造过程中即控制资产 ⇒ 满足 IFRS 15.35(b) <b>某一时段内（Over time）</b>确认收入。<br><b>2. 交易价格（含可变对价）：</b><br>• 合同总固定对价 = $6m + $8m + $8m + $11m = $33m；<br>• 预计 20X4.8.15 交付，晚于 20X4.6.30 约 1.5 个月 = <b>1 个整月（full month）</b> ⇒ 扣减延期罚款 <b>$1m</b>；<br>• <b>调整后交易价格 = $32m</b>。<br><b>3. 20X3.6.30 财务报表列报金额：</b><br>• <b>P&L 收入</b> = 30% × $32m = <b>$9.6m</b>；<br>• <b>P&L 合同成本</b>：6 个月直接人工材料（6 × $1.2m = <b>$7.2m</b>）+ 设备 6 个月折旧（$16m ÷ 5 × 6/12 = <b>$1.6m</b>）= $8.8m；<br>• <b>P&L 异常返工费</b>：员工失误造成的 $2.0m 属异常浪费（IFRS 15.98），<b>当期全额费用化 $2.0m</b>（合计 P&L 费用 <b>$10.8m</b>）；<br>• <b>SOFP 固定资产 PPE</b> = $16m − $1.6m = <b>$14.4m</b>；<br>• <b>SOFP 合同负债（Contract Liability）</b>= 已收现金（$6m + $8m = $14.0m）− 已确认收入 $9.6m = <b>$4.4m</b>（流动负债）。"}, {"id": "Q3(b)", "qgrp": "Q3 Weller (25分)", "marks": "6分", "tk": "t3", "title": "处置 100% 境外子公司利得及累计汇兑差额处理", "case": "本期以 $500k 出售 100% 境外子公司，处置日净资产 $200k、商誉 $100k，此前 OCI 中累计有 $50k 境外折算汇兑利得。", "ans": "<b>1. 处置损益计算（IFRS 10 + IAS 21）：</b><br>• 处置对价 = $500,000<br>• 减：处置日净资产 = ($200,000)<br>• 减：商誉账面价值 = ($100,000)<br>• 初步利得 = $200,000<br>• <b>加：从 OCI 重分类转入 P&L 的累计汇兑利得 = +$50,000</b><br>• <b>合并利润表确认总处置利得 = $250,000</b>。<br><b>2. 累计汇兑差额处理（IAS 21.48）：</b>丧失对境外经营控制权时，原计入权益/OCI 的累计折算差额 $50,000 必须<b>重分类（recycle）计入 P&L</b>，同时在 OCI 中列示 −$50,000 的重分类调整（对 TCI 净影响为 $200,000）。"}, {"id": "Q3(c)", "qgrp": "Q3 Weller (25分)", "marks": "7分", "tk": "t7", "title": "讨论是否应继续确认未弥补亏损的递延所得税资产（DTA）", "case": "20X0–20X2 连续巨亏，20X3 靠重大非经营性利得微利；税务亏损将于 20X5 到期；管理层基于「高增长乐观预算」继续确认占净资产 40% 的巨额 DTA，无短期税务筹划机会。", "ans": "<b>1. IAS 12 核心原则：</b>未弥补亏损确认 DTA 仅限于「很可能（probable）」有未来应纳税所得额；<b>连续亏损历史</b>构成强负面证据，需提供<b>令人信服的其他证据（convincing other evidence）</b>。<br><b>2. 案例反面证据（逐条扣分点）：</b><br>• 20X3 微利依赖<b>非经营性利得</b>，不具可持续性；<br>• 亏损将于 <b>20X5 年到期</b>，剩余可抵扣窗口极短（仅 2 年）；<br>• 预算假设「高增长」仅凭客户「积极意向」和计划扩张，缺乏有约束力的合同支持，主观乐观；<br>• <b>无短期税务筹划机会</b>，且 DTA 高达股东权益 40%，极度重大。<br><b>3. 结论：</b>不满足 IAS 12 确认条件，20X3.6.30 <b>不应继续确认该 DTA</b>，应予转销计入当期所得税费用。"}, {"id": "Q4(a)", "qgrp": "Q4 Kandy (25分)", "marks": "6分", "tk": "t8", "title": "设定受益计划 Plan 132 重计量损益计算与报表列报（IAS 19）", "case": "FYE 20X6.9.30。DBO：期初 $36m → 期末 $40m；Plan Assets：期初 $29m → 期末 $32m；当期服务成本 $6.2m；缴费 $6m；发放退休金 $4m；折现率 5%。", "ans": "<b>1. 净设定受益负债调节表（$m）：</b><br>• 期初净负债（36 − 29）= <b>7.00</b><br>• 加：当期服务成本 = <b>+6.20</b> → 计入 P&L（<b>Operating costs</b>）<br>• 加：净利息费用（7.00 × 5%，即 1.80 − 1.45）= <b>+0.35</b> → 计入 P&L（<b>Financing</b>）<br>• 减：企业缴费 = <b>−6.00</b>（抵减净负债，现金流出）<br>• 发放福利 $4m：同减 DBO 与 Plan Assets，净影响 = <b>0</b><br>• 预计期末净负债 = 7.00 + 6.20 + 0.35 − 6.00 = <b>7.55</b><br>• 实际期末净负债（40 − 32）= <b>8.00</b> → <b>SOFP 列报为非流动负债 $8.00m</b><br>• <b>重计量损失（Remeasurement loss）= 8.00 − 7.55 = $0.45m（$450k）</b> → 计入 <b>OCI（不可重分类进 P&L）</b>。"}, {"id": "Q4(b)", "qgrp": "Q4 Kandy (25分)", "marks": "4分", "tk": "t8", "title": "以权益结算股份支付的会计分录与计算（IFRS 2）", "case": "20X5.10.1 授予 800 名员工每人 1,000 份期权（行权价 $12，服务满 3 年至 20X8.9.30）。第一年末实际离职 10 人，预计剩余两年再离职 15 人。授予日 FV $2.40，期末 FV $2.80。", "ans": "<b>1. 计算（IFRS 2）：</b><br>• 权益结算必须使用<b>授予日公允价值 $2.40</b>（期末 $2.80 忽略不计）；<br>• 预计最终可行权人数 = 800 − 10 − 15 = <b>775 人</b>；<br>• 第 1 年应确认费用 = 775 × 1,000 × $2.40 × (1 / 3) = <b>$620,000</b>。<br><b>2. 会计分录：</b><br>• Dr Staff costs / Operating expenses (P&L)　<b>$620,000</b><br>• Cr Equity (Share-based payment reserve)　<b>$620,000</b>"}, {"id": "Q4(c)", "qgrp": "Q4 Kandy (25分)", "marks": "5分", "tk": "t8", "title": "权益结算股份支付的递延所得税与现金流量表影响", "case": "分析 Exhibit 2 的 800 人期权计划对 20X6.9.30 递延所得税（IAS 12）和现金流量表（IAS 7）的影响。", "ans": "<b>1. 递延所得税影响（IAS 12.68A–C）：</b><br>• 税务通常在实际行权日按<b>内在价值</b>（股价 − 行权价 $12）允许税前扣除，而会计分期确认费用，故产生<b>可抵扣暂时性差异 → 确认递延所得税资产（DTA）</b>。<br>• 税基按期末预计内在价值 × (1/3) 估算（因账面负债为 0）。<br>• <b>拆分规则</b>：若预计税务扣除 ≤ 累计会计费用（$620k），DTA 全部贷记 <b>P&L（所得税收益）</b>；若超过 $620k，超额部分的 DTA 直接贷记 <b>Equity</b>。<br><b>2. 现金流量表影响（IAS 7）：</b><br>• 权益结算股份支付在等待期<b>不产生任何现金流出</b>（属于非现金费用）；<br>• 采用间接法编制经营活动现金流时，需将计入利润表的 <b>$620,000 费用加回</b>到税前利润中。"}, {"id": "Q4(d)", "qgrp": "Q4 Kandy (25分)", "marks": "8+2职业分", "tk": "t8", "title": "向投资者解释设定受益计划（DB）与股份支付（SBP）的投资风险", "case": "面向普通/机构投资者，用清晰易懂的语言说明投资同时运营 DB 养老金计划和发行权益结算期权的公司的核心风险。", "ans": "<b>1. 设定受益计划（DB Plan）对投资者的四大风险：</b><br>• <b>资产负债表与净资产波动</b>：折现率微调、预期寿命延长或基金投资亏损都会瞬间放大养老金赤字（如本期 $0.45m 重计量损失）；<br>• <b>现金流与分红挤压</b>：法定强制补缴（如本期已缴 $6m）直接消耗自由现金流，挤压股息分配与业务扩张资金；<br>• <b>偿债能力与债务契约风险</b>：净负债 $8m 抬高资产负债率，可能触发银行贷款契约违约；<br>• <b>财务不透明</b>：依赖精算师复杂假设，投资者难以准确预测未来义务。<br><b>2. 权益结算股份支付（SBP）对投资者的四大风险：</b><br>• <b>股权与每股收益稀释（Dilution）</b>：未来行权将增发最多 77.5 万股新股，直接摊薄现有股东的持股比例和 EPS；<br>• <b>现金流幻觉</b>：虽然当期不花现金（经营现金流加回 $620k），但本质是用股东股权支付薪酬，存在真实经济成本；<br>• <b>估值高度主观</b>：期权公允价值依赖期权定价模型和离职率估计，利润表费用易受管理层估计影响；<br>• <b>短期激励扭曲</b>：高管/员工可能为了推高行权日股价而采取激进短视经营策略。"}];
+const SBR_TPL_MAP = {};
+SBR_TEMPLATES.forEach(t => { SBR_TPL_MAP[t.k] = t; });
+
+let SBR_TAB = 'overview';
+let SBR_STD_CAT = 'all';
+let SBR_STD_Q = '';
+let SBR_CASE_GRP = 'all';
+let SBR_SHOW_ALL = true;
+let SBR_HL_TPL = null;
+let SBR_FROM_Q = null;
+let SBR_HL_Q = null;
+
+function sbrState(){
+  if(!S.sbr) S.sbr = {};
+  return S.sbr;
+}
+function sbrSetMark(id, val){
+  const st = sbrState();
+  if(st[id] === val) delete st[id]; else st[id] = val;
+  save();
+  renderSbr();
+}
+function sbrTab(t){ SBR_TAB = t; if(t !== 'templates') SBR_HL_TPL = null; renderSbr(); }
+function sbrStdCat(c){ SBR_STD_CAT = c; renderSbr(); }
+function sbrCaseGrp(g){ SBR_CASE_GRP = g; renderSbr(); }
+function sbrToggleAll(){ SBR_SHOW_ALL = !SBR_SHOW_ALL; renderSbr(); }
+function sbrToggleOne(id){
+  const el = document.getElementById('sbra-' + id);
+  if(el) el.classList.toggle('hide');
+}
+function sbrGoTpl(tk, fromId){
+  SBR_TAB = 'templates';
+  SBR_HL_TPL = tk;
+  SBR_FROM_Q = fromId || null;
+  renderSbr();
+  setTimeout(() => {
+    const el = document.getElementById('sbr-tpl-' + tk);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 40);
+}
+function sbrBackQ(){
+  const qid = SBR_FROM_Q;
+  SBR_TAB = 'exam';
+  SBR_CASE_GRP = 'all';
+  SBR_HL_Q = qid;
+  SBR_HL_TPL = null;
+  renderSbr();
+  setTimeout(() => {
+    const el = document.getElementById('sbr-q-' + qid);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 40);
+}
+
+function renderSbr(){
+  const el = document.getElementById('view-sbr');
+  if(!el) return;
+  const st = sbrState();
+  let nOk = 0, nErr = 0;
+  SBR_CASES.forEach(c => {
+    if(st[c.id] === 'ok') nOk++;
+    if(st[c.id] === 'err') nErr++;
+  });
+
+  let h = '<div class="sbr-wrap">';
+  h += '<div class="sbr-hero">';
+  h += '<div class="kick">ACCA STRATEGIC PROFESSIONAL · SBR (INT) 2025/2026–2026/2027</div>';
+  h += '<h2>ACCA SBR 战略商业报告学习中心</h2>';
+  h += '<p>依据 ACCA 官方 2025/2026–2026/2027 考纲构建（已全面更新 <b>IFRS 18</b> 取代 IAS 1 与 <b>IFRS S1 & S2</b> 可持续披露）：包含考情速览、18 条核心准则词典、8 大高频拿分框架，以及完整 100 分整套真题（Q1–Q4）逐问精解与自测打卡。</p>';
+  h += '<div class="sbr-kpis">';
+  h += '<div class="sbr-kpi"><b>3h 15m · CBE</b><span>机考 100 分 · 50 分及格</span></div>';
+  h += '<div class="sbr-kpi"><b>4 道必答题</b><span>Sec A (30+20) + Sec B (25+25)</span></div>';
+  h += '<div class="sbr-kpi"><b>'+SBR_STANDARDS.length+' 条 / '+SBR_TEMPLATES.length+' 类</b><span>核心准则 / 答题模板</span></div>';
+  h += '<div class="sbr-kpi"><b>'+nOk+' / '+SBR_CASES.length+'</b><span>真题小问已掌握（待复盘 '+nErr+'）</span></div>';
+  h += '</div></div>';
+
+  h += '<div class="mn-tabs">';
+  h += '<button class="'+(SBR_TAB==='overview'?'on':'')+'" onclick="sbrTab(\'overview\')">一、考情与新考纲</button>';
+  h += '<button class="'+(SBR_TAB==='standards'?'on':'')+'" onclick="sbrTab(\'standards\')">二、18条核心准则词典</button>';
+  h += '<button class="'+(SBR_TAB==='templates'?'on':'')+'" onclick="sbrTab(\'templates\')">三、8大拿分答题框架</button>';
+  h += '<button class="'+(SBR_TAB==='exam'?'on':'')+'" onclick="sbrTab(\'exam\')">四、整套100分真题精解（Q1–Q4）</button>';
+  h += '</div>';
+
+  if(SBR_TAB === 'overview'){
+    h += '<h3 class="sec-title" style="margin-top:14px"><span class="no">01</span>试卷结构与时间分配（195 分钟 · 100 分）</h3>';
+    h += '<table class="sbr-tbl"><thead><tr><th>部分</th><th>题号</th><th>分值</th><th>建议用时</th><th>必考核心内容与题型特点</th></tr></thead><tbody>';
+    h += '<tr><td><b>Section A</b></td><td>Q1</td><td class="num">30 分</td><td>约 55 分钟</td><td><b>合并财务报表（Area D + C）</b>：必带预置电子表格（pre-populated spreadsheet）调整合并 SOCI/SOFP/SOCF，并解释公允价值、商誉减值、股权变动与 IFRS 18 列报。</td></tr>';
+    h += '<tr><td><b>Section A</b></td><td>Q2</td><td class="num">20 分</td><td>约 38 分钟</td><td><b>报告准则 + 职业道德（Area A + C/F）</b>：识别会计/可持续披露错报，并含 <b>2 分职业技能分</b>（考察伦理威胁识别与务实行动步骤）。</td></tr>';
+    h += '<tr><td><b>Section B</b></td><td>Q3</td><td class="num">25 分</td><td>约 48 分钟</td><td><b>综合准则应用（Area B/C/D/F）</b>：多准则交叉（如 IFRS 15 收入、IAS 21 境外处置、IAS 12 递延税、IFRS 9/16 等），文字解释分远高于纯计算分。</td></tr>';
+    h += '<tr><td><b>Section B</b></td><td>Q4</td><td class="num">25 分</td><td>约 48 分钟</td><td><b>准则应用 + 投资者视角（Area C/E/F）</b>：常考 IAS 19 养老金、IFRS 2 股份支付、业绩指标/MPMs，含 <b>2 分职业技能分</b>（要求从投资者角度清晰解读风险）。</td></tr>';
+    h += '</tbody></table>';
+
+    h += '<div class="sbr-grid2">';
+    h += '<div class="sbr-box"><h4><span class="sbr-tag">2025/26 新考纲重磅变化</span>必须重点攻克</h4><p style="font-size:13.8px;line-height:1.85">1. <b>IFRS 18 全面取代 IAS 1</b>：利润表改按 Operating / Investing / Financing 三大类列报，强制要求 Operating profit 与 Profit before financing & tax 小计，新增 MPMs 披露；考官报告指出该部分目前得分最低、提分空间最大。<br>2. <b>IFRS S1 & S2 成为常客</b>：可持续报告边界必须与合并报表一致，重点考气候转型风险、Scope 1–3 与财报互联性（Connectivity）。<br>3. <b>IFRS 19 与 IAS 8 更名</b>：新增非公众问责子公司简化披露（IFRS 19）；IAS 8 更名为 Basis of Preparation of Financial Statements。</p></div>';
+    h += '<div class="sbr-box"><h4><span class="sbr-tag gold">SBR 黄金答题策略</span>为什么会算还可能挂科？</h4><p style="font-size:13.8px;line-height:1.85">• <b>文字分 > 计算分</b>：SBR 考的是“高级财务经理的判断与解释”，只算对数字不解释准则原理会丢一半以上分。<br>• <b>四步答题法（IRAC）</b>：点明准则原则（Rule）→ 紧贴案例事实分析（Apply）→ 给出简明量化金额（Quantify）→ 明确报表列报结论（Conclude）。<br>• <b>1 分 ≈ 1.8 分钟</b>：每题到点立刻切下一题，确保 4 道必答题全部写完，稳过 50 分线（全球通过率约 47%–50%）。<br>• 官方资料：<a href="https://www.accaglobal.com/gb/en/student/exam-support-resources/professional-exams-study-resources/strategic-business-reporting/syllabus-and-study-guide.html" target="_blank" rel="noopener">ACCA SBR 官方考纲 ↗</a> · <a href="https://www.accaglobal.com/gb/en/student/exam-support-resources/professional-exams-study-resources/strategic-business-reporting/introduction/intro-to-strategic-business-reporting-sbr-essentials-on-one-page.html" target="_blank" rel="noopener">SBR 考情一页通 ↗</a></p></div>';
+    h += '</div>';
+  } else if(SBR_TAB === 'standards'){
+    h += '<h3 class="sec-title" style="margin-top:14px"><span class="no">02</span>SBR 核心 IFRS / IAS 准则词典（18 条高频）<small>中英对照 · 一句话原则 · 考场避坑</small></h3>';
+    h += '<div class="mn-bar"><input class="mn-search" id="sbr-std-search" placeholder="搜索准则号或关键词（如：IFRS 18、商誉、弃置、S2、递延税、期权…）" value="'+esc(SBR_STD_Q)+'"></div>';
+    h += '<div class="mn-chips"><span class="lab">分类：</span>';
+    ['all','合并报表','业绩与列报','资产与负债','可持续与伦理'].forEach(cat => {
+      h += '<span class="chip'+(SBR_STD_CAT===cat?' on':'')+'" onclick="sbrStdCat(\''+cat+'\')">'+(cat==='all'?'全部(18)':cat)+'</span>';
+    });
+    h += '</div>';
+    const sq = SBR_STD_Q.trim().toLowerCase();
+    const list = SBR_STANDARDS.filter(s => {
+      if(SBR_STD_CAT !== 'all' && s.cat !== SBR_STD_CAT) return false;
+      if(sq && (s.code+' '+s.en+' '+s.zh+' '+s.core+' '+s.trap).toLowerCase().indexOf(sq) < 0) return false;
+      return true;
+    });
+    h += '<div class="mn-sym-grid">';
+    list.forEach(s => {
+      h += '<div class="mn-sym-card">';
+      h += '<div class="mn-sym-top"><span class="mn-sym-code">'+esc(s.code)+'</span><span class="sbr-tag">'+esc(s.cat)+'</span></div>';
+      h += '<div class="mn-sym-read">'+esc(s.zh)+'<div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:2px">'+esc(s.en)+'</div></div>';
+      h += '<div class="mn-sym-plain">'+esc(s.core)+'</div>';
+      h += '<div class="mn-rule-pit" style="margin-top:4px"><b>高频避坑：</b>'+esc(s.trap)+'</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  } else if(SBR_TAB === 'templates'){
+    h += '<h3 class="sec-title" style="margin-top:14px"><span class="no">03</span>8 大高频题型拿分答题框架<small>考场直接套用的结构化写作模板</small></h3>';
+    if(SBR_FROM_Q && SBR_HL_TPL){
+      h += '<div class="mn-back-bar"><span>已从真题 <b>'+esc(SBR_FROM_Q)+'</b> 定位到对应答题框架（下方高亮卡片）</span><button class="btn btn-sm btn-p" onclick="sbrBackQ()">← 返回真题 '+esc(SBR_FROM_Q)+'</button></div>';
+    }
+    h += '<div class="sbr-grid2">';
+    SBR_TEMPLATES.forEach(t => {
+      const isHl = SBR_HL_TPL === t.k;
+      h += '<div class="mn-step-card'+(isHl?' sbr-hl':'')+'" id="sbr-tpl-'+t.k+'">';
+      h += '<h4><span class="no">'+esc(t.no)+'</span>'+esc(t.title)+'</h4>';
+      h += '<div class="mn-step-meta"><span class="mn-step-refs">对应附卷真题：'+esc(t.refs)+'</span></div>';
+      h += '<div class="mn-step-body">'+t.body+'</div>';
+      h += '<div class="mn-step-tip"><b>阅卷提分点：</b>'+esc(t.tip)+'</div>';
+      if(isHl && SBR_FROM_Q){
+        h += '<div class="mn-step-foot"><button class="btn btn-sm btn-p" onclick="sbrBackQ()">← 返回真题 '+esc(SBR_FROM_Q)+'</button></div>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<h3 class="sec-title" style="margin-top:14px"><span class="no">04</span>整套 100 分真题逐问精解（Q1–Q4 · 15 小问）<small>含 IFRS 18 完整调表、IFRS S1/S2、伦理与投资者视角</small></h3>';
+    h += '<div class="mn-bar">';
+    h += '<div class="mn-chips" style="margin:0"><span class="lab">按题：</span>';
+    [['all','全部 4 题 (100分)'],['Q1 Waitangi (30分)','Q1 Waitangi (30分)'],['Q2 Alban Co (20分)','Q2 Alban (20分)'],['Q3 Weller (25分)','Q3 Weller (25分)'],['Q4 Kandy (25分)','Q4 Kandy (25分)']].forEach(g => {
+      h += '<span class="chip'+(SBR_CASE_GRP===g[0]?' on':'')+'" onclick="sbrCaseGrp(\''+g[0]+'\')">'+g[1]+'</span>';
+    });
+    h += '</div>';
+    h += '<button class="btn btn-sm '+(SBR_SHOW_ALL?'btn-p':'btn-o')+'" onclick="sbrToggleAll()">'+(SBR_SHOW_ALL?'当前：展开解析（点此遮挡自测）':'当前：隐藏解析自测（点此全展开）')+'</button>';
+    h += '</div>';
+
+    const clist = SBR_CASES.filter(c => SBR_CASE_GRP === 'all' || c.qgrp === SBR_CASE_GRP);
+    clist.forEach(c => {
+      const mk = st[c.id] || '';
+      const tpl = SBR_TPL_MAP[c.tk];
+      const isHl = SBR_HL_Q === c.id;
+      h += '<div class="mn-card'+(mk==='ok'?' mark-ok':mk==='err'?' mark-err':'')+(isHl?' sbr-hl':'')+'" id="sbr-q-'+esc(c.id)+'">';
+      h += '<div class="mn-card-h">';
+      h += '<span class="mn-id">'+esc(c.id)+'</span>';
+      h += '<span class="sbr-tag">'+esc(c.marks)+'</span>';
+      h += '<span class="chip" style="cursor:default">'+esc(c.qgrp)+'</span>';
+      h += '</div>';
+      h += '<div class="mn-q" style="font-weight:700">'+esc(c.title)+'</div>';
+      h += '<div class="sbr-case"><b>题干要点：</b>'+esc(c.case)+'</div>';
+      h += '<div class="sbr-ans'+(SBR_SHOW_ALL?'':' hide')+'" id="sbra-'+esc(c.id)+'">'+c.ans+'</div>';
+      h += '<div class="mn-acts">';
+      if(tpl){
+        h += '<button class="btn btn-sm mn-rule-btn" onclick="sbrGoTpl(\''+tpl.k+'\',\''+esc(c.id)+'\')">查看答题框架：'+esc(tpl.no)+' →</button>';
+      }
+      if(!SBR_SHOW_ALL) h += '<button class="btn btn-sm btn-o" onclick="sbrToggleOne(\''+esc(c.id)+'\')">显示 / 隐藏解析</button>';
+      h += '<button class="btn btn-sm '+(mk==='ok'?'btn-g':'btn-o')+'" onclick="sbrSetMark(\''+esc(c.id)+'\',\'ok\')">'+(mk==='ok'?'✓ 已掌握':'标 ✓ 掌握')+'</button>';
+      h += '<button class="btn btn-sm '+(mk==='err'?'btn-r':'btn-o')+'" onclick="sbrSetMark(\''+esc(c.id)+'\',\'err\')">'+(mk==='err'?'✗ 待复盘':'标 ✗ 复盘')+'</button>';
+      h += '</div></div>';
+    });
+  }
+  h += '</div>';
+  el.innerHTML = h;
+  const sinp = document.getElementById('sbr-std-search');
+  if(sinp){
+    sinp.addEventListener('input', function(){
+      SBR_STD_Q = this.value;
+      const pos = this.selectionStart;
+      renderSbr();
+      const sinp2 = document.getElementById('sbr-std-search');
+      if(sinp2){ sinp2.focus(); try{ sinp2.setSelectionRange(pos, pos); }catch(e){} }
+    });
+  }
+}
+VIEWS.sbr = renderSbr;
+if((location.hash||'').indexOf('#/sbr')>=0){route();}
 
 if(!location.hash||location.hash==='#/home'||location.hash==='#/'){renderHome();}
 </script>
